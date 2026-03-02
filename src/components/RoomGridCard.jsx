@@ -2,11 +2,11 @@ import React from "react";
 import { FaUser, FaClock, FaBed, FaChevronDown, FaBan, FaBroom } from "react-icons/fa";
 
 export default function RoomGridCard({ room, onStatusChange, onClick, allowStatusChange = true }) {
-  // تفكيك البيانات من الـ room
+  // ØªÙÙƒÙŠÙƒ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª Ù…Ù† Ø§Ù„Ù€ room
   const { isOccupied, roomStatus, roomNumber, roomType, currentReservation } = room;
 
   // ==========================================
-  // 1. تحديد الألوان والنصوص
+  // 1. ØªØ­Ø¯ÙŠØ¯ Ø§Ù„Ø£Ù„ÙˆØ§Ù† ÙˆØ§Ù„Ù†ØµÙˆØµ
   // ==========================================
   
   let badgeText = "";
@@ -17,8 +17,8 @@ export default function RoomGridCard({ room, onStatusChange, onClick, allowStatu
 
   const getStatusColor = (st) => {
     switch (st) {
-      case "Clean": return "#b45309";
-      case "Dirty": return "#d97706"; 
+      case "Clean": return "#0f7d8a";
+      case "Dirty": return "#2aa5b8"; 
       case "OutOfOrder": return "#dc2626"; 
       default: return "#cbd5e1";
     }
@@ -34,10 +34,10 @@ export default function RoomGridCard({ room, onStatusChange, onClick, allowStatu
   } else {
     if (roomStatus === "Clean") {
       badgeText = "Available";
-      badgeColor = "#b45309";
-      headerBg = "#f0f9ff";   
-      headerTxt = "#0c4a6e";  
-      borderColor = "#b45309";
+      badgeColor = "#0f7d8a";
+      headerBg = "#f0fdff";   
+      headerTxt = "#0b5f6a";  
+      borderColor = "#0f7d8a";
 
     } else if (roomStatus === "OutOfOrder") {
       badgeText = "OOS";
@@ -48,10 +48,10 @@ export default function RoomGridCard({ room, onStatusChange, onClick, allowStatu
 
     } else {
       badgeText = "Need to Clean";
-      badgeColor = "#d97706"; 
-      headerBg = "#fffbeb";
-      headerTxt = "#92400e";
-      borderColor = "#d97706";
+      badgeColor = "#2aa5b8"; 
+      headerBg = "#ecfeff";
+      headerTxt = "#0b5f6a";
+      borderColor = "#2aa5b8";
     }
   }
 
@@ -118,11 +118,11 @@ export default function RoomGridCard({ room, onStatusChange, onClick, allowStatu
               </div>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-               <div style={{ background: "#ffedd5", padding: "8px", borderRadius: "50%", color: "#b45309" }}><FaClock size={12}/></div>
+               <div style={{ background: "#ecfeff", padding: "8px", borderRadius: "50%", color: "#0f7d8a" }}><FaClock size={12}/></div>
                <div>
                 <span style={{ display: "block", fontSize: "10px", color: "#64748b", textTransform: "uppercase", fontWeight: "bold" }}>Stay Dates</span>
                 <span style={{ fontSize: "12px", color: "#334155", fontWeight: "500" }}>
-                  {currentReservation?.stay?.checkIn} ➝ {currentReservation?.stay?.checkOut}
+                  {currentReservation?.stay?.checkIn} → {currentReservation?.stay?.checkOut}
                 </span>
                </div>
             </div>
@@ -136,13 +136,13 @@ export default function RoomGridCard({ room, onStatusChange, onClick, allowStatu
                 </>
             ) : roomStatus === "Dirty" ? (
                 <>
-                    <FaBroom size={32} color="#d97706" />
-                    <p style={{ margin: "5px 0 0", fontSize: "12px", fontWeight: "bold", color: "#d97706" }}>Cleaning Required</p>
+                    <FaBroom size={32} color="#2aa5b8" />
+                    <p style={{ margin: "5px 0 0", fontSize: "12px", fontWeight: "bold", color: "#2aa5b8" }}>Cleaning Required</p>
                 </>
             ) : (
                 <>
-                    <FaBed size={32} color="#b45309" />
-                    <p style={{ margin: "5px 0 0", fontSize: "13px", fontWeight: "bold", color: "#b45309" }}>Vacant</p>
+                    <FaBed size={32} color="#0f7d8a" />
+                    <p style={{ margin: "5px 0 0", fontSize: "13px", fontWeight: "bold", color: "#0f7d8a" }}>Vacant</p>
                 </>
             )}
           </div>
@@ -177,7 +177,7 @@ export default function RoomGridCard({ room, onStatusChange, onClick, allowStatu
             }}
           >
             <option value="Clean">✨ Clean</option>
-            <option value="Dirty">🧹 Dirty</option>
+            <option value="Dirty">ðŸ§¹ Dirty</option>
           </select>
           
           <div style={{ position: "absolute", right: "12px", top: "50%", transform: "translateY(-50%)", pointerEvents: "none", color: "#64748b" }}>

@@ -9,7 +9,7 @@ import { isRoomOOSOnDate, getOOSRoomsCountOnDate } from "../utils/oosHelpers";
 const HOTEL_LOGO = "/logo.png"; 
 
 export default function RoomsPage({ 
-  reservations = [], // 🔥 (هام) قيمة افتراضية لمنع الخطأ
+  reservations = [], // Ã°Å¸â€Â¥ (Ã™â€¡Ã˜Â§Ã™â€¦) Ã™â€šÃ™Å Ã™â€¦Ã˜Â© Ã˜Â§Ã™ÂÃ˜ÂªÃ˜Â±Ã˜Â§Ã˜Â¶Ã™Å Ã˜Â© Ã™â€žÃ™â€¦Ã™â€ Ã˜Â¹ Ã˜Â§Ã™â€žÃ˜Â®Ã˜Â·Ã˜Â£
   roomPhysicalStatus = {}, 
   updateRoomStatus, 
   onEditReservation, 
@@ -104,15 +104,18 @@ headerCard: {
         justifyContent: "space-between",
         alignItems: "center",
         marginBottom: "20px",
-        border: "1px solid rgba(180, 83, 9, 0.2)" 
+        border: "1px solid rgba(15, 125, 138, 0.2)" 
     },
     logoImage: {
         width: "80px",
         height: "80px",
         objectFit: "cover",
         borderRadius: "50%",
-        border: "3px solid rgba(245, 158, 11, 0.3)", 
-        boxShadow: "0 4px 6px rgba(0,0,0,0.1)", 
+        background: "#ffffff",
+        padding: "6px",
+        boxSizing: "border-box",
+        border: "3px solid rgba(42, 165, 184, 0.24)",
+        boxShadow: "0 0 0 2px rgba(42, 165, 184, 0.1)",
     },
     statsBar: {
         display: "grid",
@@ -139,25 +142,25 @@ headerCard: {
       {/* HEADER */}
       <div style={headerStyles.headerCard}>
         <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
-          <img src={HOTEL_LOGO} alt="Ocean Blue Lagoon" style={headerStyles.logoImage} onError={(e) => e.target.style.display='none'} />
+          <img src={HOTEL_LOGO} alt="South Ari Lodge" style={headerStyles.logoImage} onError={(e) => e.target.style.display='none'} />
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-            <h1 className="app-page-title">Ocean Blue Lagoon</h1>
-            <span className="app-page-subtitle" style={{ marginTop: "5px" }}>Maldives</span>
+            <h1 className="app-page-title">South Ari Lodge</h1>
+            <span className="app-page-subtitle" style={{ marginTop: "5px" }}>Maldive</span>
           </div>
         </div>
 
         <div style={{ position: "absolute", left: "50%", transform: "translateX(-50%)", display: "flex", alignItems: "center", gap: "10px" }}>
            <span className="app-page-address" style={{ fontSize: "24px", fontWeight: "bold", color: "#1e293b", lineHeight: "1" }}>Rooms Manager</span>
-           <FaBed style={{ fontSize: "22px", color: "#b45309", opacity: 0.95 }} />
+          <FaBed style={{ fontSize: "22px", color: "#0f7d8a", opacity: 0.95 }} />
         </div>
         
         <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "10px" }}>
           <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
             <div style={{ background: "white", padding: "5px", borderRadius: "12px", boxShadow: "0 2px 5px rgba(0,0,0,0.05)", display: "flex", gap: "5px", border: "1px solid #e2e8f0" }}>
-                <button onClick={() => setViewMode("grid")} style={{ padding: "8px 12px", border: "none", borderRadius: "8px", cursor: "pointer", fontWeight: "bold", display: "flex", alignItems: "center", gap: "8px", fontSize: "12px", background: viewMode === "grid" ? "#b45309" : "transparent", color: viewMode === "grid" ? "white" : "#54716e" }}>
+                <button onClick={() => setViewMode("grid")} style={{ padding: "8px 12px", border: "none", borderRadius: "8px", cursor: "pointer", fontWeight: "bold", display: "flex", alignItems: "center", gap: "8px", fontSize: "12px", background: viewMode === "grid" ? "#0f7d8a" : "transparent", color: viewMode === "grid" ? "white" : "#54716e" }}>
                     <FaThLarge /> Grid
                 </button>
-                <button onClick={() => setViewMode("timeline")} style={{ padding: "8px 12px", border: "none", borderRadius: "8px", cursor: "pointer", fontWeight: "bold", display: "flex", alignItems: "center", gap: "8px", fontSize: "12px", background: viewMode === "timeline" ? "#b45309" : "transparent", color: viewMode === "timeline" ? "white" : "#54716e" }}>
+                <button onClick={() => setViewMode("timeline")} style={{ padding: "8px 12px", border: "none", borderRadius: "8px", cursor: "pointer", fontWeight: "bold", display: "flex", alignItems: "center", gap: "8px", fontSize: "12px", background: viewMode === "timeline" ? "#0f7d8a" : "transparent", color: viewMode === "timeline" ? "white" : "#54716e" }}>
                     <FaCalendarAlt /> Calendar
                 </button>
             </div>
@@ -232,22 +235,22 @@ headerCard: {
               <div><span style={{ display: "block", fontSize: "11px", color: "#64748b", fontWeight: "bold", textTransform: "uppercase" }}>Total Rooms</span><span style={{ fontSize: "24px", fontWeight: "900", color: "#1e293b" }}>{stats.total}</span></div>
               <div style={{ background: "#eef2ff", padding: "10px", borderRadius: "50%", color: "#6366f1" }}><FaLayerGroup size={20} /></div>
           </div>
-          <div style={headerStyles.statCard("#b45309", "#fffbeb")}>
-              <div><span style={{ display: "block", fontSize: "11px", color: "#64748b", fontWeight: "bold", textTransform: "uppercase" }}>Available</span><span style={{ fontSize: "24px", fontWeight: "900", color: "#b45309" }}>{stats.available}</span></div>
-              <div style={{ background: "#fffbeb", padding: "10px", borderRadius: "50%", color: "#b45309" }}><FaDoorOpen size={20} /></div>
+          <div style={headerStyles.statCard("#0f7d8a", "#ecfeff")}>
+              <div><span style={{ display: "block", fontSize: "11px", color: "#64748b", fontWeight: "bold", textTransform: "uppercase" }}>Available</span><span style={{ fontSize: "24px", fontWeight: "900", color: "#0f7d8a" }}>{stats.available}</span></div>
+              <div style={{ background: "#ecfeff", padding: "10px", borderRadius: "50%", color: "#0f7d8a" }}><FaDoorOpen size={20} /></div>
           </div>
 
-          {/* ✅ Housekeeping بدل Total Clean */}
-          <div style={headerStyles.statCard("#d97706", "#fffbeb")}>
+          {/* Ã¢Å“â€¦ Housekeeping Ã˜Â¨Ã˜Â¯Ã™â€ž Total Clean */}
+          <div style={headerStyles.statCard("#2aa5b8", "#ecfeff")}>
               <div>
                 <span style={{ display: "block", fontSize: "11px", color: "#64748b", fontWeight: "bold", textTransform: "uppercase" }}>
                   Housekeeping
                 </span>
-                <span style={{ fontSize: "24px", fontWeight: "900", color: "#d97706" }}>
+                <span style={{ fontSize: "24px", fontWeight: "900", color: "#2aa5b8" }}>
                   {stats.housekeeping}
                 </span>
               </div>
-              <div style={{ background: "#fffbeb", padding: "10px", borderRadius: "50%", color: "#d97706" }}>
+              <div style={{ background: "#ecfeff", padding: "10px", borderRadius: "50%", color: "#2aa5b8" }}>
                 <FaBroom size={20} />
               </div>
           </div>
@@ -309,7 +312,7 @@ headerCard: {
 function RoomTimelineView({ rooms, reservations, roomPhysicalStatus = {}, oosPeriods = [], onAdd, onEdit }) {
   const [startDate, setStartDate] = useState(new Date());
 
-  // 1. توليد قائمة السنوات (مثلاً من 3 سنوات سابقة إلى 3 سنوات قادمة)
+  // 1. Ã˜ÂªÃ™Ë†Ã™â€žÃ™Å Ã˜Â¯ Ã™â€šÃ˜Â§Ã˜Â¦Ã™â€¦Ã˜Â© Ã˜Â§Ã™â€žÃ˜Â³Ã™â€ Ã™Ë†Ã˜Â§Ã˜Âª (Ã™â€¦Ã˜Â«Ã™â€žÃ˜Â§Ã™â€¹ Ã™â€¦Ã™â€  3 Ã˜Â³Ã™â€ Ã™Ë†Ã˜Â§Ã˜Âª Ã˜Â³Ã˜Â§Ã˜Â¨Ã™â€šÃ˜Â© Ã˜Â¥Ã™â€žÃ™â€° 3 Ã˜Â³Ã™â€ Ã™Ë†Ã˜Â§Ã˜Âª Ã™â€šÃ˜Â§Ã˜Â¯Ã™â€¦Ã˜Â©)
   const years = useMemo(() => {
     const currentYear = new Date().getFullYear();
     const startYear = currentYear - 3; 
@@ -319,13 +322,13 @@ function RoomTimelineView({ rooms, reservations, roomPhysicalStatus = {}, oosPer
     return list;
   }, []);
 
-  // 2. قائمة الشهور
+  // 2. Ã™â€šÃ˜Â§Ã˜Â¦Ã™â€¦Ã˜Â© Ã˜Â§Ã™â€žÃ˜Â´Ã™â€¡Ã™Ë†Ã˜Â±
   const months = [
     "January", "February", "March", "April", "May", "June", 
     "July", "August", "September", "October", "November", "December"
   ];
 
-  // 3. دوال التغيير
+  // 3. Ã˜Â¯Ã™Ë†Ã˜Â§Ã™â€ž Ã˜Â§Ã™â€žÃ˜ÂªÃ˜ÂºÃ™Å Ã™Å Ã˜Â±
   const handleYearChange = (e) => {
     const newYear = parseInt(e.target.value);
     const d = new Date(startDate);
@@ -337,7 +340,7 @@ function RoomTimelineView({ rooms, reservations, roomPhysicalStatus = {}, oosPer
     const newMonth = parseInt(e.target.value);
     const d = new Date(startDate);
     d.setMonth(newMonth);
-    // ضبط اليوم على 1 لتجنب مشاكل نهايات الأشهر
+    // Ã˜Â¶Ã˜Â¨Ã˜Â· Ã˜Â§Ã™â€žÃ™Å Ã™Ë†Ã™â€¦ Ã˜Â¹Ã™â€žÃ™â€° 1 Ã™â€žÃ˜ÂªÃ˜Â¬Ã™â€ Ã˜Â¨ Ã™â€¦Ã˜Â´Ã˜Â§Ã™Æ’Ã™â€ž Ã™â€ Ã™â€¡Ã˜Â§Ã™Å Ã˜Â§Ã˜Âª Ã˜Â§Ã™â€žÃ˜Â£Ã˜Â´Ã™â€¡Ã˜Â±
     d.setDate(1); 
     setStartDate(d);
   };
@@ -348,7 +351,7 @@ function RoomTimelineView({ rooms, reservations, roomPhysicalStatus = {}, oosPer
     setStartDate(d);
   };
   
-  // توليد أيام الجدول بناءً على التاريخ المختار
+  // Ã˜ÂªÃ™Ë†Ã™â€žÃ™Å Ã˜Â¯ Ã˜Â£Ã™Å Ã˜Â§Ã™â€¦ Ã˜Â§Ã™â€žÃ˜Â¬Ã˜Â¯Ã™Ë†Ã™â€ž Ã˜Â¨Ã™â€ Ã˜Â§Ã˜Â¡Ã™â€¹ Ã˜Â¹Ã™â€žÃ™â€° Ã˜Â§Ã™â€žÃ˜ÂªÃ˜Â§Ã˜Â±Ã™Å Ã˜Â® Ã˜Â§Ã™â€žÃ™â€¦Ã˜Â®Ã˜ÂªÃ˜Â§Ã˜Â±
   const days = useMemo(() => {
     return Array.from({ length: 14 }, (_, i) => {
       const d = new Date(startDate);
@@ -374,7 +377,7 @@ function RoomTimelineView({ rooms, reservations, roomPhysicalStatus = {}, oosPer
         fontSize: "12px"
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-          <div style={{ width: "20px", height: "12px", background: "#b45309", borderRadius: "3px" }}></div>
+          <div style={{ width: "20px", height: "12px", background: "#0f7d8a", borderRadius: "3px" }}></div>
           <span style={{ color: "#64748b" }}>Booked</span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
@@ -386,7 +389,7 @@ function RoomTimelineView({ rooms, reservations, roomPhysicalStatus = {}, oosPer
           <span style={{ color: "#64748b" }}>Out of Service</span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-          <div style={{ width: "12px", height: "12px", background: "#d97706", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "8px" }}>🧹</div>
+          <div style={{ width: "12px", height: "12px", background: "#2aa5b8", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "8px" }}>🧹</div>
           <span style={{ color: "#64748b" }}>Dirty</span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
@@ -401,7 +404,7 @@ function RoomTimelineView({ rooms, reservations, roomPhysicalStatus = {}, oosPer
          {/* Navigation Buttons */}
          <button onClick={() => shiftDate(-7)} style={btnStyle}><FaChevronLeft/> Prev Week</button>
          
-         {/* 🔥 Dual Dropdowns Container */}
+         {/* Ã°Å¸â€Â¥ Dual Dropdowns Container */}
          <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
              
              {/* Month Select */}
@@ -423,7 +426,7 @@ function RoomTimelineView({ rooms, reservations, roomPhysicalStatus = {}, oosPer
                  <select 
                     value={startDate.getFullYear()} 
                     onChange={handleYearChange}
-                    style={{ ...selectStyle, minWidth: "100px" }} // أصغر قليلاً للسنة
+                    style={{ ...selectStyle, minWidth: "100px" }} // Ã˜Â£Ã˜ÂµÃ˜ÂºÃ˜Â± Ã™â€šÃ™â€žÃ™Å Ã™â€žÃ˜Â§Ã™â€¹ Ã™â€žÃ™â€žÃ˜Â³Ã™â€ Ã˜Â©
                  >
                     {years.map((y) => (
                         <option key={y} value={y}>{y}</option>
@@ -550,15 +553,15 @@ function RoomTimelineView({ rooms, reservations, roomPhysicalStatus = {}, oosPer
                   borderColor = "#fecaca";
                 } else if (res) {
                   // Reservation: Color based on status
-                  let barColor = "#b45309"; // Default booked color
-                  let barBg = "#ffedd5";
+                  let barColor = "#0f7d8a"; // Default booked color
+                  let barBg = "#ecfeff";
                   
                   if (isCheckedIn) {
                     barColor = "#10b981"; // Green for Checked-in/In House
                     barBg = "#d1fae5";
                   } else if (isBooked) {
-                    barColor = "#b45309";
-                    barBg = "#ffedd5";
+                    barColor = "#0f7d8a";
+                    barBg = "#ecfeff";
                   }
                   
                   const reservationBarStyle = {
@@ -608,7 +611,7 @@ function RoomTimelineView({ rooms, reservations, roomPhysicalStatus = {}, oosPer
                       marginTop: "15px",
                       marginLeft: "auto",
                       marginRight: "auto",
-                      background: "#d97706",
+                      background: "#2aa5b8",
                       borderRadius: "50%",
                       opacity: 0.6,
                       display: "flex",
@@ -619,7 +622,7 @@ function RoomTimelineView({ rooms, reservations, roomPhysicalStatus = {}, oosPer
                       fontWeight: "bold"
                     }} title="Dirty - Needs Cleaning">🧹</div>
                   );
-                  cellBg = "#fffbeb";
+                  cellBg = "#f0fdff";
                   borderColor = "#fde68a";
                 } else if (isClean) {
                   // Clean status: Subtle green indicator
@@ -682,7 +685,7 @@ function RoomTimelineView({ rooms, reservations, roomPhysicalStatus = {}, oosPer
 // Styles Update
 const btnStyle = { background: "#f1f5f9", border: "none", padding: "8px 12px", borderRadius: "6px", cursor: "pointer", display: "flex", alignItems: "center", gap: "5px", fontSize: "12px", fontWeight: "bold", color: "#475569" };
 const thStyle = { padding: "10px", textAlign: "center", borderBottom: "2px solid #e2e8f0", background: "white" };
-const barStyle = { height: "25px", background: "#b45309", width: "100%", marginTop: "12px", opacity: 0.8 };
+const barStyle = { height: "25px", background: "#0f7d8a", width: "100%", marginTop: "12px", opacity: 0.8 };
 
 const selectStyle = {
     padding: "8px 30px 8px 12px", 
@@ -707,3 +710,5 @@ const iconStyle = {
     pointerEvents: "none", 
     fontSize: "14px"
 };
+
+

@@ -56,7 +56,7 @@ const TH = ({ icon, label, title, center, right }) => (
   </th>
 );
 
-const FilterCard = ({ active, icon, label, count, onClick, color = "#b45309" }) => (
+const FilterCard = ({ active, icon, label, count, onClick, color = "#0f7d8a" }) => (
   <button
     onClick={onClick}
     style={{
@@ -264,7 +264,7 @@ export default function ReservationsPage({
   const [searchFilters, setSearchFilters] = useState({});
   const [kpiMode, setKpiMode] = useState("TODAY");
 
-  // 🔒 Month closing (by check-out date)
+  // Ã°Å¸â€â€™ Month closing (by check-out date)
   const __s = storeLoad("ocean_settings_v1", null);
   const __closedThrough = String(__s?.closedThrough || "2026-01-31");
   const isClosedReservation = (r) => {
@@ -370,11 +370,11 @@ export default function ReservationsPage({
 
   const tabColor = (tab) => {
     const t = norm(tab);
-    if (t === "all") return "#b45309";
-    if (t === "booked") return "#d97706";
-    if (t === "confirmed") return "#b45309";
-    if (t.includes("check") && t.includes("in")) return "#92400e";
-    if (t.includes("check") && t.includes("out")) return "#78350f";
+    if (t === "all") return "#0f7d8a";
+    if (t === "booked") return "#2aa5b8";
+    if (t === "confirmed") return "#0f7d8a";
+    if (t.includes("check") && t.includes("in")) return "#0b5f6a";
+    if (t.includes("check") && t.includes("out")) return "#0a4f5b";
     if (t.includes("cancel")) return "#ef4444";
     return "#64748b";
   };
@@ -515,7 +515,7 @@ export default function ReservationsPage({
       justifyContent: "space-between",
       alignItems: "center",
       marginBottom: "20px",
-      border: "1px solid rgba(180, 83, 9, 0.22)",
+      border: "1px solid rgba(15, 125, 138, 0.22)",
       gap: 14,
       flexWrap: "wrap",
     },
@@ -524,8 +524,11 @@ export default function ReservationsPage({
       height: "72px",
       objectFit: "cover",
       borderRadius: "50%",
-      border: "3px solid rgba(180, 83, 9, 0.35)",
-      boxShadow: "0 6px 16px rgba(120, 53, 15, 0.15)",
+      background: "#ffffff",
+      padding: "6px",
+      boxSizing: "border-box",
+      border: "3px solid rgba(42, 165, 184, 0.24)",
+      boxShadow: "0 0 0 2px rgba(42, 165, 184, 0.1)",
     },
     statsBar: {
       display: "grid",
@@ -540,9 +543,9 @@ export default function ReservationsPage({
       display: "flex",
       alignItems: "center",
       justifyContent: "space-between",
-      boxShadow: "0 4px 20px rgba(120, 53, 15, 0.08)",
+      boxShadow: "0 4px 20px rgba(11, 95, 106, 0.08)",
       borderLeft: `5px solid ${color}`,
-      border: "1px solid rgba(180, 83, 9, 0.15)",
+      border: "1px solid rgba(15, 125, 138, 0.15)",
       minHeight: 78,
     }),
     statLabel: {
@@ -575,15 +578,15 @@ export default function ReservationsPage({
         <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
           <img
             src={HOTEL_LOGO}
-            alt="Ocean Blue Lagoon"
+            alt="South Ari Lodge"
             style={headerStyles.logoImage}
             onError={(e) => {
               e.target.style.display = "none";
             }}
           />
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-            <h1 className="app-page-title">Ocean Blue Lagoon</h1>
-            <span className="app-page-subtitle" style={{ marginTop: "5px" }}>Maldives</span>
+            <h1 className="app-page-title">South Ari Lodge</h1>
+            <span className="app-page-subtitle" style={{ marginTop: "5px" }}>Maldive</span>
           </div>
         </div>
 
@@ -609,7 +612,7 @@ export default function ReservationsPage({
           >
             Reservations Manager
           </span>
-          <FaListUl style={{ fontSize: "20px", color: "#b45309", opacity: 0.9 }} />
+          <FaListUl style={{ fontSize: "20px", color: "#0f7d8a", opacity: 0.9 }} />
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 10 }}>
@@ -642,8 +645,8 @@ export default function ReservationsPage({
                     fontSize: 12,
                     letterSpacing: "0.4px",
                     color: active ? "#0f172a" : "#64748b",
-                    background: active ? "#ffedd5" : "transparent",
-                    boxShadow: active ? "0 6px 14px rgba(180, 83, 9, 0.18)" : "none",
+                    background: active ? "#ecfeff" : "transparent",
+                    boxShadow: active ? "0 6px 14px rgba(15, 125, 138, 0.18)" : "none",
                   }}
                   title={m}
                 >
@@ -686,13 +689,13 @@ export default function ReservationsPage({
                 alignItems: "center",
                 gap: 8,
                 padding: "10px 14px",
-                background: "#b45309",
+                background: "#0f7d8a",
                 border: "none",
                 borderRadius: 12,
                 color: "white",
                 fontWeight: 900,
                 cursor: "pointer",
-                boxShadow: "0 8px 18px rgba(120, 53, 15, 0.22)",
+                boxShadow: "0 8px 18px rgba(11, 95, 106, 0.22)",
               }}
             >
               <FaPlus /> New Booking
@@ -711,18 +714,18 @@ export default function ReservationsPage({
             padding: "14px 20px",
             marginBottom: 16,
             borderRadius: 12,
-            background: "linear-gradient(135deg, #fef3c7 0%, #fde68a 100%)",
-            border: "1px solid #f59e0b",
-            boxShadow: "0 2px 8px rgba(245, 158, 11, 0.15)",
+            background: "linear-gradient(135deg, #cffafe 0%, #fde68a 100%)",
+            border: "1px solid #4bc3d3",
+            boxShadow: "0 2px 8px rgba(154, 191, 118, 0.15)",
           }}
           role="alert"
         >
-          <FaRegCalendarCheck style={{ fontSize: 22, color: "#b45309", flexShrink: 0 }} />
+          <FaRegCalendarCheck style={{ fontSize: 22, color: "#0f7d8a", flexShrink: 0 }} />
           <div style={{ flex: 1 }}>
-            <strong style={{ color: "#92400e", fontSize: 14 }}>
+            <strong style={{ color: "#0b5f6a", fontSize: 14 }}>
               {upcomingCheckIns.length} reservation{upcomingCheckIns.length !== 1 ? "s" : ""} with check-in in the next 3 days
             </strong>
-            <div style={{ marginTop: 4, fontSize: 12, color: "#78350f" }}>
+            <div style={{ marginTop: 4, fontSize: 12, color: "#0a4f5b" }}>
               {upcomingCheckIns
                 .slice(0, 5)
                 .map((r) => {
@@ -741,36 +744,36 @@ export default function ReservationsPage({
 
       {/* KPI Cards */}
       <div style={headerStyles.statsBar}>
-        <div style={headerStyles.statCard("#b45309")}>
+        <div style={headerStyles.statCard("#0f7d8a")}>
           <div>
             <span style={headerStyles.statLabel}>{headerKpis.mode === "TODAY" ? "Total Rooms Sold" : "Room Nights Sold"}</span>
             <span style={headerStyles.statValue}>
               {headerKpis.mode === "TODAY" ? headerKpis.roomsSoldToday : Math.round(headerKpis.soldRoomNights)}
             </span>
           </div>
-          <div style={{ ...headerStyles.pill("#ffedd5"), color: "#b45309" }}>
+          <div style={{ ...headerStyles.pill("#ecfeff"), color: "#0f7d8a" }}>
             <FaBed size={20} />
           </div>
         </div>
 
-        <div style={headerStyles.statCard("#d97706")}>
+        <div style={headerStyles.statCard("#2aa5b8")}>
           <div>
             <span style={headerStyles.statLabel}>
               {headerKpis.mode === "TODAY" ? "Total Rooms Available" : "Room Nights Available"}
             </span>
-            <span style={{ ...headerStyles.statValue, color: "#d97706" }}>
+            <span style={{ ...headerStyles.statValue, color: "#2aa5b8" }}>
               {headerKpis.mode === "TODAY" ? headerKpis.roomsAvailableToday : Math.round(headerKpis.availableRoomNights)}
             </span>
           </div>
-          <div style={{ ...headerStyles.pill("#fffbeb"), color: "#d97706" }}>
+          <div style={{ ...headerStyles.pill("#f0fdff"), color: "#2aa5b8" }}>
             <FaDoorOpen size={20} />
           </div>
         </div>
 
-        <div style={headerStyles.statCard("#b45309")}>
+        <div style={headerStyles.statCard("#0f7d8a")}>
           <div>
             <span style={headerStyles.statLabel}>OCC</span>
-            <span style={{ ...headerStyles.statValue, color: "#b45309" }}>
+            <span style={{ ...headerStyles.statValue, color: "#0f7d8a" }}>
               {(headerKpis.mode === "TODAY" ? headerKpis.occPctToday : headerKpis.occPctRange).toFixed(1)}%
             </span>
             {headerKpis.mode !== "TODAY" && (
@@ -779,46 +782,46 @@ export default function ReservationsPage({
               </div>
             )}
           </div>
-          <div style={{ ...headerStyles.pill("#ffedd5"), color: "#b45309" }}>
+          <div style={{ ...headerStyles.pill("#ecfeff"), color: "#0f7d8a" }}>
             <FaChartPie size={20} />
           </div>
         </div>
 
-        <div style={headerStyles.statCard("#f59e0b")}>
+        <div style={headerStyles.statCard("#4bc3d3")}>
           <div>
             <span style={headerStyles.statLabel}>Future On The Book</span>
-            <span style={{ ...headerStyles.statValue, color: "#b45309" }}>{Math.round(headerKpis.futureRoomNights)}</span>
+            <span style={{ ...headerStyles.statValue, color: "#0f7d8a" }}>{Math.round(headerKpis.futureRoomNights)}</span>
             <div style={{ marginTop: 4, fontSize: 12, color: "#64748b", fontWeight: 700 }}>
               Room Nights · {headerKpis.futureResCount} booking(s)
             </div>
           </div>
-          <div style={{ ...headerStyles.pill("#fffbeb"), color: "#f59e0b" }}>
+          <div style={{ ...headerStyles.pill("#f0fdff"), color: "#4bc3d3" }}>
             <FaLayerGroup size={20} />
           </div>
         </div>
 
-        <div style={headerStyles.statCard("#b45309")}>
+        <div style={headerStyles.statCard("#0f7d8a")}>
           <div>
             <span style={headerStyles.statLabel}>Future Revenue</span>
-            <span style={{ ...headerStyles.statValue, color: "#b45309" }}>{formatMoney(headerKpis.futureRevenue)}</span>
+            <span style={{ ...headerStyles.statValue, color: "#0f7d8a" }}>{formatMoney(headerKpis.futureRevenue)}</span>
             <div style={{ marginTop: 4, fontSize: 12, color: "#64748b", fontWeight: 700 }}>
               Bookings after today
             </div>
           </div>
-          <div style={{ ...headerStyles.pill("#ffedd5"), color: "#b45309" }}>
+          <div style={{ ...headerStyles.pill("#ecfeff"), color: "#0f7d8a" }}>
             <FaCoins size={20} />
           </div>
         </div>
 
-        <div style={headerStyles.statCard("#d97706")}>
+        <div style={headerStyles.statCard("#2aa5b8")}>
           <div>
             <span style={headerStyles.statLabel}>Future ADR</span>
-            <span style={{ ...headerStyles.statValue, color: "#92400e" }}>{formatMoney(headerKpis.futureAdr)}</span>
+            <span style={{ ...headerStyles.statValue, color: "#0b5f6a" }}>{formatMoney(headerKpis.futureAdr)}</span>
             <div style={{ marginTop: 4, fontSize: 12, color: "#64748b", fontWeight: 700 }}>
               Revenue per booked night
             </div>
           </div>
-          <div style={{ ...headerStyles.pill("#fffbeb"), color: "#d97706" }}>
+          <div style={{ ...headerStyles.pill("#f0fdff"), color: "#2aa5b8" }}>
             <FaTag size={20} />
           </div>
         </div>
@@ -944,8 +947,8 @@ export default function ReservationsPage({
                     }}
                     onMouseEnter={(e) => {
                       if (!isEditLocked(r)) {
-                        e.currentTarget.style.background = "#fffbeb";
-                        e.currentTarget.style.boxShadow = "inset 4px 0 0 #b45309";
+                        e.currentTarget.style.background = "#f0fdff";
+                        e.currentTarget.style.boxShadow = "inset 4px 0 0 #0f7d8a";
                         e.currentTarget.style.transform = "scale(1.001)";
                       }
                     }}
@@ -962,7 +965,7 @@ export default function ReservationsPage({
                             width: 36,
                             height: 36,
                             borderRadius: "8px",
-                            background: "linear-gradient(135deg, #b45309 0%, #92400e 100%)",
+                            background: "linear-gradient(135deg, #0f7d8a 0%, #0b5f6a 100%)",
                             color: "#ffffff",
                             display: "flex",
                             alignItems: "center",
@@ -970,7 +973,7 @@ export default function ReservationsPage({
                             fontWeight: "700",
                             fontSize: "0.85rem",
                             flexShrink: 0,
-                            boxShadow: "0 2px 6px rgba(120, 53, 15, 0.3)",
+                            boxShadow: "0 2px 6px rgba(11, 95, 106, 0.3)",
                           }}
                         >
                           {(String(first || "G").charAt(0) || "G").toUpperCase()}
@@ -989,11 +992,11 @@ export default function ReservationsPage({
                     <td style={{ padding: "8px 10px", paddingLeft: "16px", verticalAlign: "middle", textAlign: "center" }}>
                       <span
                         style={{
-                          background: "linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%)",
+                          background: "linear-gradient(135deg, #ecfeff 0%, #fed7aa 100%)",
                           padding: "4px 12px",
                           borderRadius: "6px",
                           fontWeight: "600",
-                          color: "#92400e",
+                          color: "#0b5f6a",
                           display: "inline-flex",
                           alignItems: "center",
                           justifyContent: "center",
@@ -1001,7 +1004,7 @@ export default function ReservationsPage({
                           whiteSpace: "nowrap",
                           fontSize: "0.8rem",
                           border: "1px solid #fdba74",
-                          boxShadow: "0 1px 2px rgba(120, 53, 15, 0.2)",
+                          boxShadow: "0 1px 2px rgba(11, 95, 106, 0.2)",
                         }}
                       >
                         <FaBed size={11} /> {roomNo}
@@ -1080,9 +1083,9 @@ export default function ReservationsPage({
                             e.stopPropagation();
                             onInvoice?.(r);
                           }}
-                          style={iconBtn("#b45309")}
+                          style={iconBtn("#0f7d8a")}
                           onMouseEnter={(e) => {
-                            e.currentTarget.style.background = "#ffedd5";
+                            e.currentTarget.style.background = "#ecfeff";
                             e.currentTarget.style.borderColor = "#fdba74";
                             e.currentTarget.style.transform = "scale(1.05)";
                           }}
@@ -1214,3 +1217,6 @@ const iconBtn = (color) => ({
   fontSize: "0.85rem",
   boxShadow: "0 1px 2px rgba(0, 0, 0, 0.05)",
 });
+
+
+

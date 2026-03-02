@@ -11,7 +11,7 @@ import {
   FaCog,
   FaLock,
   FaUnlock,
-  FaSignOutAlt, // ✅ تم إضافة أيقونة الخروج
+  FaSignOutAlt, // Ã¢Å“â€¦ Ã˜ÂªÃ™â€¦ Ã˜Â¥Ã˜Â¶Ã˜Â§Ã™ÂÃ˜Â© Ã˜Â£Ã™Å Ã™â€šÃ™Ë†Ã™â€ Ã˜Â© Ã˜Â§Ã™â€žÃ˜Â®Ã˜Â±Ã™Ë†Ã˜Â¬
 } from "react-icons/fa";
 import { secCanAccessPage } from "../utils/helpers";
 
@@ -22,8 +22,8 @@ export default function Sidebar({ page, setPage, currentUser, mobileNavOpen, set
 
   const sidebarStyle = useMemo(
     () => ({
-      background: "#5c3a1e",
-      color: "#f5f5f4",
+      background: "linear-gradient(185deg, #0a4f5b 0%, #0f7d8a 45%, #2aa5b8 100%)",
+      color: "#e8fcff",
       display: "flex",
       flexDirection: "column",
       height: "100%",
@@ -55,15 +55,17 @@ export default function Sidebar({ page, setPage, currentUser, mobileNavOpen, set
       >
         <img
           src={HOTEL_LOGO}
-          alt="Ocean Blue Lagoon"
+          alt="South Ari Lodge"
           style={{
-            width: 64,
-            height: 64,
+            width: 88,
+            height: 88,
             borderRadius: "50%",
             objectFit: "cover",
-            border: "3px solid rgba(255,255,255,0.28)",
-            boxShadow: "0 12px 22px rgba(0,0,0,0.22)",
-            background: "rgba(255,255,255,0.06)",
+            background: "#ffffff",
+            padding: 6,
+            boxSizing: "border-box",
+            border: "3px solid rgba(42, 165, 184, 0.28)",
+            boxShadow: "0 0 0 2px rgba(42, 165, 184, 0.14)",
           }}
           onError={(e) => (e.target.style.display = "none")}
         />
@@ -80,7 +82,7 @@ export default function Sidebar({ page, setPage, currentUser, mobileNavOpen, set
               whiteSpace: "nowrap",
             }}
           >
-            Ocean Blue Lagoon
+            South Ari Lodge
           </div>
 
           <div
@@ -90,11 +92,11 @@ export default function Sidebar({ page, setPage, currentUser, mobileNavOpen, set
               fontFamily: "'Dancing Script', cursive",
               fontWeight: 600,
               letterSpacing: "0.5px",
-              color: "#fbbf24",
+              color: "#d8f7fb",
               whiteSpace: "nowrap",
             }}
           >
-            Maldives
+            Maldive
           </div>
         </div>
       </div>
@@ -208,16 +210,16 @@ export default function Sidebar({ page, setPage, currentUser, mobileNavOpen, set
             style={{
               borderRadius: 16,
               padding: 12,
-              background: "rgba(180, 83, 9, 0.14)",
-              border: "1px solid rgba(245, 158, 11, 0.28)",
+              background: "rgba(15, 125, 138, 0.14)",
+              border: "1px solid rgba(160, 238, 255, 0.3)",
               boxShadow: "0 16px 26px rgba(0,0,0,0.22)",
               backdropFilter: "blur(6px)",
             }}
           >
-            {/* الصف العلوي: بيانات المستخدم (يسار) + الأزرار (يمين) */}
+            {/* Ã˜Â§Ã™â€žÃ˜ÂµÃ™Â Ã˜Â§Ã™â€žÃ˜Â¹Ã™â€žÃ™Ë†Ã™Å : Ã˜Â¨Ã™Å Ã˜Â§Ã™â€ Ã˜Â§Ã˜Âª Ã˜Â§Ã™â€žÃ™â€¦Ã˜Â³Ã˜ÂªÃ˜Â®Ã˜Â¯Ã™â€¦ (Ã™Å Ã˜Â³Ã˜Â§Ã˜Â±) + Ã˜Â§Ã™â€žÃ˜Â£Ã˜Â²Ã˜Â±Ã˜Â§Ã˜Â± (Ã™Å Ã™â€¦Ã™Å Ã™â€ ) */}
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
               
-              {/* قسم بيانات المستخدم */}
+              {/* Ã™â€šÃ˜Â³Ã™â€¦ Ã˜Â¨Ã™Å Ã˜Â§Ã™â€ Ã˜Â§Ã˜Âª Ã˜Â§Ã™â€žÃ™â€¦Ã˜Â³Ã˜ÂªÃ˜Â®Ã˜Â¯Ã™â€¦ */}
               <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0, flex: 1 }}>
                 <div
                   style={{
@@ -227,8 +229,8 @@ export default function Sidebar({ page, setPage, currentUser, mobileNavOpen, set
                     display: "grid",
                     placeItems: "center",
                     fontWeight: 950,
-                    color: "#1f1b19",
-                    background: "linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)",
+                    color: "#0a2530",
+                    background: "linear-gradient(135deg, #a5f3fc 0%, #2aa5b8 100%)",
                     boxShadow: "0 8px 14px rgba(0,0,0,0.15)",
                     flexShrink: 0,
                     fontSize: 16,
@@ -257,10 +259,10 @@ export default function Sidebar({ page, setPage, currentUser, mobileNavOpen, set
                 </div>
               </div>
 
-              {/* قسم الأزرار: القفل + الخروج بجانب بعض */}
+              {/* Ã™â€šÃ˜Â³Ã™â€¦ Ã˜Â§Ã™â€žÃ˜Â£Ã˜Â²Ã˜Â±Ã˜Â§Ã˜Â±: Ã˜Â§Ã™â€žÃ™â€šÃ™ÂÃ™â€ž + Ã˜Â§Ã™â€žÃ˜Â®Ã˜Â±Ã™Ë†Ã˜Â¬ Ã˜Â¨Ã˜Â¬Ã˜Â§Ã™â€ Ã˜Â¨ Ã˜Â¨Ã˜Â¹Ã˜Â¶ */}
               <div style={{ display: "flex", gap: 6 }}> 
                 
-                {/* 1. زر القفل */}
+                {/* 1. Ã˜Â²Ã˜Â± Ã˜Â§Ã™â€žÃ™â€šÃ™ÂÃ™â€ž */}
                 <button
                   onClick={() => setIsLocked((v) => !v)}
                   title={isLocked ? "Unlock Navigation" : "Lock Navigation"}
@@ -268,8 +270,8 @@ export default function Sidebar({ page, setPage, currentUser, mobileNavOpen, set
                     width: 38,
                     height: 38,
                     borderRadius: 10,
-                    border: "1px solid rgba(245, 158, 11, 0.34)",
-                    background: "rgba(180, 83, 9, 0.32)",
+                    border: "1px solid rgba(160, 238, 255, 0.34)",
+                    background: "rgba(42, 165, 184, 0.32)",
                     color: "#fff",
                     cursor: "pointer",
                     display: "grid",
@@ -277,13 +279,13 @@ export default function Sidebar({ page, setPage, currentUser, mobileNavOpen, set
                     fontSize: 14,
                     transition: "0.2s",
                   }}
-                  onMouseOver={(e) => e.currentTarget.style.background = "rgba(217, 119, 6, 0.62)"}
-                  onMouseOut={(e) => e.currentTarget.style.background = "rgba(180, 83, 9, 0.32)"}
+                  onMouseOver={(e) => e.currentTarget.style.background = "rgba(42, 165, 184, 0.62)"}
+                  onMouseOut={(e) => e.currentTarget.style.background = "rgba(42, 165, 184, 0.32)"}
                 >
                   {isLocked ? <FaLock /> : <FaUnlock />}
                 </button>
 
-                {/* 2. زر الخروج (مدمج) */}
+                {/* 2. Ã˜Â²Ã˜Â± Ã˜Â§Ã™â€žÃ˜Â®Ã˜Â±Ã™Ë†Ã˜Â¬ (Ã™â€¦Ã˜Â¯Ã™â€¦Ã˜Â¬) */}
                 <button
                   onClick={onLogout}
                   title="Logout"
@@ -291,9 +293,9 @@ export default function Sidebar({ page, setPage, currentUser, mobileNavOpen, set
                     width: 38,
                     height: 38,
                     borderRadius: 10,
-                    border: "1px solid rgba(245, 158, 11, 0.42)",
-                    background: "rgba(146, 64, 14, 0.55)",
-                    color: "#fde68a",
+                    border: "1px solid rgba(160, 238, 255, 0.42)",
+                    background: "rgba(15, 125, 138, 0.6)",
+                    color: "#e8fcff",
                     cursor: "pointer",
                     display: "grid",
                     placeItems: "center",
@@ -301,14 +303,14 @@ export default function Sidebar({ page, setPage, currentUser, mobileNavOpen, set
                     transition: "all 0.2s",
                   }}
                   onMouseOver={(e) => {
-                    e.currentTarget.style.background = "rgba(194, 65, 12, 0.95)";
+                    e.currentTarget.style.background = "rgba(42, 165, 184, 0.95)";
                     e.currentTarget.style.color = "white";
-                    e.currentTarget.style.borderColor = "rgba(254, 243, 199, 0.35)";
+                    e.currentTarget.style.borderColor = "rgba(160, 238, 255, 0.35)";
                   }}
                   onMouseOut={(e) => {
-                    e.currentTarget.style.background = "rgba(146, 64, 14, 0.55)";
-                    e.currentTarget.style.color = "#fde68a";
-                    e.currentTarget.style.borderColor = "rgba(245, 158, 11, 0.42)";
+                    e.currentTarget.style.background = "rgba(15, 125, 138, 0.6)";
+                    e.currentTarget.style.color = "#e8fcff";
+                    e.currentTarget.style.borderColor = "rgba(160, 238, 255, 0.42)";
                   }}
                 >
                   <FaSignOutAlt />
@@ -322,15 +324,15 @@ export default function Sidebar({ page, setPage, currentUser, mobileNavOpen, set
                 marginTop: 10,
                 borderRadius: 10,
                 padding: "8px 10px",
-                background: "rgba(120, 53, 15, 0.35)",
-                border: "1px solid rgba(245, 158, 11, 0.22)",
+                background: "rgba(15, 125, 138, 0.35)",
+                border: "1px solid rgba(160, 238, 255, 0.22)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
                 gap: 10,
               }}
             >
-              <span style={{ fontSize: 13, fontWeight: 900, color: "rgba(254, 243, 199, 0.95)" }}>Navigation</span>
+              <span style={{ fontSize: 13, fontWeight: 900, color: "rgba(232, 252, 255, 0.95)" }}>Navigation</span>
               <span style={{ fontSize: 13, fontWeight: 950, color: "#fff", opacity: 0.9 }}>
                 {isLocked ? "Locked" : "Unlocked"}
               </span>
@@ -357,13 +359,13 @@ function SidebarItem({ icon, label, active, onClick, locked }) {
         padding: "10px 16px",
         border: "none",
         cursor: locked ? "not-allowed" : "pointer",
-        background: active ? "rgba(245, 158, 11, 0.22)" : "transparent",
+        background: active ? "rgba(42, 165, 184, 0.24)" : "transparent",
         color: "#f8fafc",
         borderRadius: 16,
         margin: "3px 12px",
         fontWeight: 500,
         textAlign: "left",
-        boxShadow: active ? "0 12px 22px rgba(245, 158, 11, 0.22)" : "none",
+        boxShadow: active ? "0 12px 22px rgba(42, 165, 184, 0.24)" : "none",
         outline: "none",
         opacity: locked ? 0.75 : 1,
       }}
@@ -384,3 +386,5 @@ function SidebarItem({ icon, label, active, onClick, locked }) {
     </button>
   );
 }
+
+

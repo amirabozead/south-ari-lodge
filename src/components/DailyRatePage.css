@@ -1,8 +1,8 @@
 /* DailyRatePage.css */
 :root {
-    --primary: #1c1917;
-    --accent: #b45309;
-    --bg-light: #faf8f5;
+    --primary: #0a2530;
+    --accent: #0f7d8a;
+    --bg-light: #f2fbfc;
     --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
 }
 
@@ -40,7 +40,7 @@
 }
 
 .editor-header {
-    background: linear-gradient(135deg, #1c1917 0%, #44403c 100%);
+    background: linear-gradient(135deg, #0a4f5b 0%, #0f7d8a 100%);
     color: white;
     padding: 20px 30px;
 }
@@ -68,7 +68,7 @@
 }
 
 .btn-save {
-    background: #b45309;
+    background: #0f7d8a;
     color: white;
     border: none;
     padding: 15px;
@@ -80,7 +80,7 @@
 }
 
 .btn-save:hover {
-    background: #92400e;
+    background: #0b5f6a;
     transform: translateY(-2px);
 }
 

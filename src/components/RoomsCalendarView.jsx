@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+﻿import React, { useState } from "react";
 import { 
   ChevronLeft, 
   ChevronRight, 
@@ -75,7 +75,7 @@ export default function RoomsCalendarView({ rooms, reservations, onCellClick }) 
         style.backgroundColor = "#dcfce7";
         if (isToday) style.backgroundColor = "#bbf7d0";
       } else if (isFuture) {
-        style.backgroundColor = "#ffedd5";
+        style.backgroundColor = "#ecfeff";
         if (isToday) style.backgroundColor = "#fed7aa";
       }
     }
@@ -83,7 +83,7 @@ export default function RoomsCalendarView({ rooms, reservations, onCellClick }) 
     return style;
   };
 
-  // تنسيق شريط الحجز
+  // ØªÙ†Ø³ÙŠÙ‚ Ø´Ø±ÙŠØ· Ø§Ù„Ø­Ø¬Ø²
   const getReservationBarStyle = (status) => {
     const baseStyle = {
       position: "absolute",
@@ -101,7 +101,7 @@ export default function RoomsCalendarView({ rooms, reservations, onCellClick }) 
       overflow: "hidden",
       whiteSpace: "nowrap",
       padding: "0 4px",
-      // هذا السطر هو الحل السحري: يجعل النقرة تتجاوز هذا الشريط لتصل للخلية
+      // Ù‡Ø°Ø§ Ø§Ù„Ø³Ø·Ø± Ù‡Ùˆ Ø§Ù„Ø­Ù„ Ø§Ù„Ø³Ø­Ø±ÙŠ: ÙŠØ¬Ø¹Ù„ Ø§Ù„Ù†Ù‚Ø±Ø© ØªØªØ¬Ø§ÙˆØ² Ù‡Ø°Ø§ Ø§Ù„Ø´Ø±ÙŠØ· Ù„ØªØµÙ„ Ù„Ù„Ø®Ù„ÙŠØ©
       pointerEvents: "none" 
     };
 
@@ -109,7 +109,7 @@ export default function RoomsCalendarView({ rooms, reservations, onCellClick }) 
       return { ...baseStyle, backgroundColor: "#dcfce7", color: "#166534", border: "1px solid #bbf7d0" };
     }
     if (status === "Booked" || normStatus(status) === "confirmed") {
-      return { ...baseStyle, backgroundColor: "#ffedd5", color: "#92400e", border: "1px solid #fed7aa" };
+      return { ...baseStyle, backgroundColor: "#ecfeff", color: "#0b5f6a", border: "1px solid #fed7aa" };
     }
     return { ...baseStyle, backgroundColor: "#f3f4f6", color: "#374151" };
   };

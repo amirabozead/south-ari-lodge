@@ -72,10 +72,10 @@ const makeId = () => {
   }
 };
 
-// ✅ Removed "Other" completely
+// Ã¢Å“â€¦ Removed "Other" completely
 const TYPE_OPTIONS = ["F&B", "Laundry", "Spa", "Activities", "Services"];
 
-// ✅ Normalize any old "Other/Other Revenue/unknown" to Services
+// Ã¢Å“â€¦ Normalize any old "Other/Other Revenue/unknown" to Services
 const normalizeType = (type) => {
   const t = String(type || "").trim();
   if (!t) return "Services";
@@ -121,7 +121,7 @@ const TrendDot = ({ cx, cy, payload, isMax, isMin }) => {
       cx={cx}
       cy={cy}
       r={showPulse ? 5 : 3.5}
-      fill={isMax ? "#b45309" : isMin ? "#f97316" : "#b45309"}
+      fill={isMax ? "#0f7d8a" : isMin ? "#f97316" : "#0f7d8a"}
       fillOpacity={showPulse ? 1 : 0.85}
       stroke="#ffffff"
       strokeWidth={2}
@@ -239,20 +239,23 @@ export default function RevenuePage({ data = [], reservations = [], onUpdate }) 
       justifyContent: "space-between",
       alignItems: "center",
       marginBottom: "16px",
-      border: "1px solid rgba(180, 83, 9, 0.22)",
+      border: "1px solid rgba(15, 125, 138, 0.22)",
     },
     logoImage: {
       width: "72px",
       height: "72px",
       objectFit: "cover",
       borderRadius: "50%",
-      border: "3px solid rgba(180, 83, 9, 0.35)",
-      boxShadow: "0 6px 16px rgba(120, 53, 15, 0.15)",
+      background: "#ffffff",
+      padding: "6px",
+      boxSizing: "border-box",
+      border: "3px solid rgba(42, 165, 184, 0.24)",
+      boxShadow: "0 0 0 2px rgba(42, 165, 184, 0.1)",
     },
   };
 
   const { dashboardData, chartData, pieData } = useMemo(() => {
-    // ✅ Use From/To from state
+    // Ã¢Å“â€¦ Use From/To from state
     let startDate = String(rangeFrom || todayYMD);
     let endDate = String(rangeTo || todayYMD);
 
@@ -478,12 +481,12 @@ export default function RevenuePage({ data = [], reservations = [], onUpdate }) 
       gap: 8,
       fontSize: 12,
     };
-    if (variant === "edit") return { ...base, color: "#b45309" };
+    if (variant === "edit") return { ...base, color: "#0f7d8a" };
     if (variant === "del") return { ...base, color: "#ef4444" };
     return base;
   };
 
-  // ✅ Date Range Bar (same background as header)
+  // Ã¢Å“â€¦ Date Range Bar (same background as header)
   const rangeBar = {
     background: "linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%)",
     border: "1px solid #bae6fd",
@@ -596,14 +599,14 @@ export default function RevenuePage({ data = [], reservations = [], onUpdate }) 
     padding: "11px 14px",
     borderRadius: 12,
     border: "1px solid rgba(255,255,255,0.2)",
-    background: "linear-gradient(135deg, #b45309, #92400e)",
+    background: "linear-gradient(135deg, #0f7d8a, #0b5f6a)",
     color: "white",
     fontWeight: 600,
     cursor: "pointer",
     display: "inline-flex",
     alignItems: "center",
     gap: 10,
-    boxShadow: "0 6px 20px rgba(120, 53, 15, 0.25)",
+    boxShadow: "0 6px 20px rgba(11, 95, 106, 0.25)",
   };
 
   const ghostBtn = {
@@ -623,13 +626,13 @@ export default function RevenuePage({ data = [], reservations = [], onUpdate }) 
         <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
           <img
             src={HOTEL_LOGO}
-            alt="Ocean Blue Lagoon"
+            alt="South Ari Lodge"
             style={headerStyles.logoImage}
             onError={(e) => (e.target.style.display = "none")}
           />
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-            <h1 className="app-page-title">Ocean Blue Lagoon</h1>
-            <span className="app-page-subtitle" style={{ marginTop: "5px" }}>Maldives</span>
+            <h1 className="app-page-title">South Ari Lodge</h1>
+            <span className="app-page-subtitle" style={{ marginTop: "5px" }}>Maldive</span>
           </div>
         </div>
 
@@ -655,7 +658,7 @@ export default function RevenuePage({ data = [], reservations = [], onUpdate }) 
           >
             Revenue Center
           </span>
-          <FaMoneyBillWave style={{ fontSize: "20px", color: "#b45309", opacity: 0.95 }} />
+          <FaMoneyBillWave style={{ fontSize: "20px", color: "#0f7d8a", opacity: 0.95 }} />
         </div>
 
         {/* Right controls (same height as RoomsPage) */}
@@ -685,7 +688,7 @@ export default function RevenuePage({ data = [], reservations = [], onUpdate }) 
                 alignItems: "center",
                 gap: "8px",
                 fontSize: "12px",
-                background: timeFilter === k ? "#b45309" : "transparent",
+                background: timeFilter === k ? "#0f7d8a" : "transparent",
                 color: timeFilter === k ? "white" : "#54716e",
               }}
             >
@@ -707,7 +710,7 @@ export default function RevenuePage({ data = [], reservations = [], onUpdate }) 
               alignItems: "center",
               gap: "8px",
               fontSize: "12px",
-              background: "linear-gradient(135deg, #b45309, #92400e)",
+              background: "linear-gradient(135deg, #0f7d8a, #0b5f6a)",
               color: "white",
             }}
           >
@@ -716,7 +719,7 @@ export default function RevenuePage({ data = [], reservations = [], onUpdate }) 
         </div>
       </div>
 
-      {/* ✅ Date Range Bar (same background as header) */}
+      {/* Ã¢Å“â€¦ Date Range Bar (same background as header) */}
       <div style={rangeBar}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, color: "#334155", fontWeight: 900, fontSize: 12 }}>
           <FaCalendarAlt /> Date Range
@@ -767,7 +770,7 @@ export default function RevenuePage({ data = [], reservations = [], onUpdate }) 
             <span style={{ fontSize: 11, color: "#475569", textTransform: "uppercase", fontWeight: 900 }}>
               Total Revenue
             </span>
-            <span style={iconBadge("#ffedd5", "#b45309")}>
+            <span style={iconBadge("#ecfeff", "#0f7d8a")}>
               <FaMoneyBillWave size={14} />
             </span>
           </div>
@@ -819,7 +822,7 @@ export default function RevenuePage({ data = [], reservations = [], onUpdate }) 
           </div>
         </div>
 
-        <div style={{ ...statCardBase, border: "1px solid rgba(168,85,247,0.18)" }}>
+        <div style={{ ...statCardBase, border: "1px solid rgba(133, 171, 95, 0.18)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <span style={{ fontSize: 11, color: "#475569", textTransform: "uppercase", fontWeight: 900 }}>Spa</span>
             <span style={iconBadge("#faf5ff", "#a855f7")}>
@@ -871,7 +874,7 @@ export default function RevenuePage({ data = [], reservations = [], onUpdate }) 
             </div>
           </div>
 
-          {/* ✅ ONLY GRAPH UPDATED HERE */}
+          {/* Ã¢Å“â€¦ ONLY GRAPH UPDATED HERE */}
           <div style={{ width: "100%", height: 260 }}>
             {/* Graph-only CSS */}
             <style>{`
@@ -890,9 +893,9 @@ export default function RevenuePage({ data = [], reservations = [], onUpdate }) 
               <AreaChart data={chartData} margin={{ top: 10, right: 18, left: 6, bottom: 0 }}>
                 <defs>
                   <linearGradient id="revFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#b45309" stopOpacity={0.28} />
-                    <stop offset="75%" stopColor="#b45309" stopOpacity={0.06} />
-                    <stop offset="100%" stopColor="#b45309" stopOpacity={0} />
+                    <stop offset="0%" stopColor="#0f7d8a" stopOpacity={0.28} />
+                    <stop offset="75%" stopColor="#0f7d8a" stopOpacity={0.06} />
+                    <stop offset="100%" stopColor="#0f7d8a" stopOpacity={0} />
                   </linearGradient>
                 </defs>
 
@@ -923,7 +926,7 @@ export default function RevenuePage({ data = [], reservations = [], onUpdate }) 
                 <Area
                   type="monotone"
                   dataKey="amount"
-                  stroke="#b45309"
+                  stroke="#0f7d8a"
                   strokeWidth={3}
                   fill="url(#revFill)"
                   dot={(props) => {
@@ -1100,7 +1103,7 @@ export default function RevenuePage({ data = [], reservations = [], onUpdate }) 
                     value={form.description}
                     onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
                     style={textarea}
-                    placeholder="Optional notes…"
+                    placeholder="Optional notes..."
                   />
                 </div>
 
@@ -1137,3 +1140,6 @@ export default function RevenuePage({ data = [], reservations = [], onUpdate }) 
     </div>
   );
 }
+
+
+

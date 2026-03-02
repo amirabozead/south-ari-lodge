@@ -10,7 +10,7 @@ import SecurityManager from "./SecurityManager";
 const SETTINGS_LS = "ocean_settings_v1";
 const HOTEL_LOGO = "/logo.png"; 
 
-// --- أنماط التصميم الجديدة للهيدر ---
+// --- Ø£Ù†Ù…Ø§Ø· Ø§Ù„ØªØµÙ…ÙŠÙ… Ø§Ù„Ø¬Ø¯ÙŠØ¯Ø© Ù„Ù„Ù‡ÙŠØ¯Ø± ---
 const headerStyles = {
 headerCard: {
       position: "relative",
@@ -30,8 +30,11 @@ headerCard: {
       height: "80px",
       objectFit: "cover",
       borderRadius: "50%",
-      border: "3px solid #e0f2fe", 
-      boxShadow: "0 4px 6px rgba(0,0,0,0.1)", 
+      background: "#ffffff",
+      padding: "6px",
+      boxSizing: "border-box",
+      border: "3px solid rgba(42, 165, 184, 0.24)",
+      boxShadow: "0 0 0 2px rgba(42, 165, 184, 0.1)",
   },
   saveBtn: {
       background: "#3b82f6",
@@ -50,7 +53,7 @@ headerCard: {
   }
 };
 
-// --- أنماط المحتوى الداخلي ---
+// --- Ø£Ù†Ù…Ø§Ø· Ø§Ù„Ù…Ø­ØªÙˆÙ‰ Ø§Ù„Ø¯Ø§Ø®Ù„ÙŠ ---
 const styles = {
   container: {
     padding: '30px',
@@ -139,7 +142,7 @@ export default function SettingsPage({
 }) {
   const [settings, setSettings] = useState(() => {
     const defaults = {
-      hotelName: "Ocean Blue Lagoon",
+      hotelName: "South Ari Lodge",
       currency: "USD",
       taxRate: 17,
       serviceCharge: 10,
@@ -173,10 +176,10 @@ export default function SettingsPage({
       {/* --- HEADER --- */}
       <div style={headerStyles.headerCard}>
         <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
-          <img src={HOTEL_LOGO} alt="Ocean Blue Lagoon" style={headerStyles.logoImage} onError={(e) => e.target.style.display='none'} />
+          <img src={HOTEL_LOGO} alt="South Ari Lodge" style={headerStyles.logoImage} onError={(e) => e.target.style.display='none'} />
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-            <h1 className="app-page-title">Ocean Blue Lagoon</h1>
-            <span className="app-page-subtitle" style={{ marginTop: "5px" }}>Maldives</span>
+            <h1 className="app-page-title">South Ari Lodge</h1>
+            <span className="app-page-subtitle" style={{ marginTop: "5px" }}>Maldive</span>
           </div>
         </div>
 
@@ -341,7 +344,7 @@ export default function SettingsPage({
           </div>
         </div>
 
-        {/* 3. CLOUD SYNC CARD (تم التعديل: إزالة gridColumn ليأخذ نصف العرض) */}
+        {/* 3. CLOUD SYNC CARD (ØªÙ… Ø§Ù„ØªØ¹Ø¯ÙŠÙ„: Ø¥Ø²Ø§Ù„Ø© gridColumn Ù„ÙŠØ£Ø®Ø° Ù†ØµÙ Ø§Ù„Ø¹Ø±Ø¶) */}
         <div style={{ ...styles.card, border: '2px solid #e0e7ff' }}>
           <div style={{ ...styles.cardHeader, background: '#eef2ff' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -376,7 +379,7 @@ export default function SettingsPage({
                    <input 
                      style={{ ...styles.input, paddingLeft: '36px', fontFamily: 'monospace', fontSize: '13px' }} 
                      value={sbCfg?.url || ""} 
-                     onChange={(e) => setSbCfg(p => ({ ...p, url: e.target.value }))}
+                     onChange={(e) => sbSaveCfg({ ...(sbCfg || {}), url: e.target.value })}
                      placeholder="https://xxx.supabase.co"
                    />
                 </div>
@@ -389,7 +392,7 @@ export default function SettingsPage({
                      type="password"
                      style={{ ...styles.input, paddingLeft: '36px', fontFamily: 'monospace', fontSize: '13px' }} 
                      value={sbCfg?.anon || ""} 
-                     onChange={(e) => setSbCfg(p => ({ ...p, anon: e.target.value }))}
+                     onChange={(e) => sbSaveCfg({ ...(sbCfg || {}), anon: e.target.value })}
                      placeholder="your-anon-key"
                    />
                 </div>
@@ -397,7 +400,7 @@ export default function SettingsPage({
           </div>
         </div>
 
-        {/* 4. DANGER ZONE (تم النقل هنا بجانب الـ Supabase وإزالة gridColumn) */}
+        {/* 4. DANGER ZONE (ØªÙ… Ø§Ù„Ù†Ù‚Ù„ Ù‡Ù†Ø§ Ø¨Ø¬Ø§Ù†Ø¨ Ø§Ù„Ù€ Supabase ÙˆØ¥Ø²Ø§Ù„Ø© gridColumn) */}
         <div style={{ ...styles.card, border: '1px solid #fecaca' }}>
           <div style={{ ...styles.cardHeader, background: '#fff1f2' }}>
             <div style={styles.sectionIcon('#e11d48', '#ffe4e6')}><AlertTriangle size={20}/></div>
@@ -427,7 +430,7 @@ export default function SettingsPage({
           </div>
         </div>
 
-        {/* 5. SECURITY SECTION (بقي بعرض كامل في الأسفل) */}
+        {/* 5. SECURITY SECTION (Ø¨Ù‚ÙŠ Ø¨Ø¹Ø±Ø¶ ÙƒØ§Ù…Ù„ ÙÙŠ Ø§Ù„Ø£Ø³ÙÙ„) */}
         <div style={{ gridColumn: '1 / -1' }}>
           <SecurityManager 
             supabaseEnabled={supabaseEnabled} 
@@ -443,3 +446,4 @@ export default function SettingsPage({
     </div>
   );
 }
+

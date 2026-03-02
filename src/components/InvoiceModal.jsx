@@ -3,7 +3,7 @@ import { FaTimes, FaPrint, FaFileInvoiceDollar, FaCalendarAlt, FaUser, FaDoorOpe
 import { calcNights, money, storeLoad, roundTo2 } from "../utils/helpers";
 
 export default function InvoiceModal({ reservation, onClose }) {
-  // --- الحسابات المالية ---
+  // --- Ã˜Â§Ã™â€žÃ˜Â­Ã˜Â³Ã˜Â§Ã˜Â¨Ã˜Â§Ã˜Âª Ã˜Â§Ã™â€žÃ™â€¦Ã˜Â§Ã™â€žÃ™Å Ã˜Â© ---
   const nights = calcNights(reservation.stay?.checkIn, reservation.stay?.checkOut);
   const s = storeLoad("ocean_settings_v1", null);
   const taxRate = Number(s?.taxRate ?? 17);
@@ -76,7 +76,8 @@ export default function InvoiceModal({ reservation, onClose }) {
         .hotel-brand { display: flex; align-items: center; gap: 20px; }
         .hotel-brand .invoice-logo {
           width: 80px; height: 80px; object-fit: cover; border-radius: 50%;
-          border: 3px solid #e0f2fe; box-shadow: 0 4px 6px rgba(0,0,0,0.1); flex-shrink: 0;
+          background: #ffffff; padding: 6px; box-sizing: border-box;
+          border: 3px solid rgba(42, 165, 184, 0.24); box-shadow: 0 0 0 2px rgba(42, 165, 184, 0.1); flex-shrink: 0;
         }
         .hotel-brand-text { display: flex; flex-direction: column; align-items: center; text-align: center; }
         .hotel-brand-text .invoice-hotel-name {
@@ -87,7 +88,7 @@ export default function InvoiceModal({ reservation, onClose }) {
           font-size: 20px; font-family: 'Dancing Script', cursive; font-weight: 600; color: var(--muted); margin-top: 5px;
         }
         .invoice-badge {
-          background: #e0f2fe; color: #0369a1; padding: 6px 14px; border-radius: 8px;
+          background: #e0f2fe; color: #0f7d8a; padding: 6px 14px; border-radius: 8px;
           font-weight: 700; font-size: 0.8rem; display: flex; align-items: center; gap: 8px;
         }
 
@@ -116,15 +117,15 @@ export default function InvoiceModal({ reservation, onClose }) {
         .ocean-table tr:last-child td { border-bottom: none; }
         .text-right { text-align: right; }
 
-        /* Total Summary Box - (تم التعديل هنا) */
+        /* Total Summary Box - (Ã˜ÂªÃ™â€¦ Ã˜Â§Ã™â€žÃ˜ÂªÃ˜Â¹Ã˜Â¯Ã™Å Ã™â€ž Ã™â€¡Ã™â€ Ã˜Â§) */
         .total-box {
           background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 14px; padding: 18px;
           display: flex; justify-content: space-between; align-items: center;
           margin-top: 10px;
         }
-        .total-label { font-size: 1rem; font-weight: 700; color: #0369a1; }
-        /* تم تصغير الخط من 1.8rem إلى 1.4rem وتقليل الـ weight */
-        .total-amount { font-size: 1.4rem; font-weight: 700; color: #92400e; }
+        .total-label { font-size: 1rem; font-weight: 700; color: #0f7d8a; }
+        /* Ã˜ÂªÃ™â€¦ Ã˜ÂªÃ˜ÂµÃ˜ÂºÃ™Å Ã˜Â± Ã˜Â§Ã™â€žÃ˜Â®Ã˜Â· Ã™â€¦Ã™â€  1.8rem Ã˜Â¥Ã™â€žÃ™â€° 1.4rem Ã™Ë†Ã˜ÂªÃ™â€šÃ™â€žÃ™Å Ã™â€ž Ã˜Â§Ã™â€žÃ™â‚¬ weight */
+        .total-amount { font-size: 1.4rem; font-weight: 700; color: #0b5f6a; }
 
         /* Footer */
         .invoice-footer {
@@ -157,10 +158,10 @@ export default function InvoiceModal({ reservation, onClose }) {
           {/* Header */}
           <div className="invoice-header">
             <div className="hotel-brand">
-              <img src="/logo.png" alt="Ocean Blue Lagoon" className="invoice-logo" />
+              <img src="/logo.png" alt="South Ari Lodge" className="invoice-logo" />
               <div className="hotel-brand-text">
-                <h1 className="invoice-hotel-name">Ocean Blue Lagoon</h1>
-                <span className="invoice-hotel-sub">Maldives</span>
+                <h1 className="invoice-hotel-name">South Ari Lodge</h1>
+                <span className="invoice-hotel-sub">Maldive</span>
               </div>
             </div>
             <div className="invoice-badge">
@@ -175,15 +176,15 @@ export default function InvoiceModal({ reservation, onClose }) {
             <div className="guest-grid">
               <div className="info-item">
                 <span className="info-label">Guest Name</span>
-                <span className="info-value"><FaUser size={11} color="#b45309"/> {reservation.guest?.firstName} {reservation.guest?.lastName}</span>
+                <span className="info-value"><FaUser size={11} color="#0f7d8a"/> {reservation.guest?.firstName} {reservation.guest?.lastName}</span>
               </div>
               <div className="info-item">
                 <span className="info-label">Room Info</span>
-                <span className="info-value"><FaDoorOpen size={11} color="#b45309"/> Room {reservation.room?.roomNumber}</span>
+                <span className="info-value"><FaDoorOpen size={11} color="#0f7d8a"/> Room {reservation.room?.roomNumber}</span>
               </div>
               <div className="info-item">
                 <span className="info-label">Stay Duration</span>
-                <span className="info-value"><FaCalendarAlt size={11} color="#b45309"/> {nights} Nights</span>
+                <span className="info-value"><FaCalendarAlt size={11} color="#0f7d8a"/> {nights} Nights</span>
               </div>
               <div className="info-item">
                 <span className="info-label">Check-In</span>
@@ -242,7 +243,7 @@ export default function InvoiceModal({ reservation, onClose }) {
               </table>
             </div>
 
-            {/* Total Section (المعدل) */}
+            {/* Total Section (Ã˜Â§Ã™â€žÃ™â€¦Ã˜Â¹Ã˜Â¯Ã™â€ž) */}
             <div className="total-box">
               <span className="total-label">Grand Total</span>
               <span className="total-amount">{money(invoiceTotal)}</span>
@@ -265,3 +266,5 @@ export default function InvoiceModal({ reservation, onClose }) {
     </>
   );
 }
+
+

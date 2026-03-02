@@ -20,18 +20,18 @@ const HOTEL_LOGO = "/logo.png";
 
 // Project theme (aligned with Dashboard & Reports)
 const theme = {
-  primary: "#b45309",
-  secondary: "#92400e",
-  success: "#10b981",
+  primary: "#0f7d8a",
+  secondary: "#0b5f6a",
+  success: "#14a3b8",
   danger: "#f43f5e",
-  warning: "#d97706",
-  bg: "#f8fafc",
-  textMain: "#1e293b",
-  textSub: "#64748b",
+  warning: "#2aa5b8",
+  bg: "#f2fbfc",
+  textMain: "#0a2530",
+  textSub: "#3a6673",
   card: "#ffffff",
-  border: "#e2e8f0",
-  ocean: "#78350f",
-  oceanDark: "#451a03",
+  border: "#cfe6eb",
+  ocean: "#0f7d8a",
+  oceanDark: "#0b4f59",
 };
 
 export default function DailyRatePage({ reservations = [] }) {
@@ -148,7 +148,7 @@ export default function DailyRatePage({ reservations = [] }) {
     return { revenue, reservationsCount: reservationsInPeriod, nightsInPeriod, adr, byRoomType, periodFromStr, periodToStr };
   }, [safeReservations, periodPreset, analysisYear, analysisMonth, analysisDate, now, todayStr]);
 
-  // Room type × Channel: RN and rate (ADR) per channel for same period
+  // Room type Ãƒâ€” Channel: RN and rate (ADR) per channel for same period
   const byRoomTypeByChannel = useMemo(() => {
     const { periodFromStr, periodToStr } = getPeriodBounds();
     const periodFrom = toDate(periodFromStr);
@@ -274,7 +274,7 @@ export default function DailyRatePage({ reservations = [] }) {
     []
   );
 
-  // Channel-level summary (aggregated from room type × channel matrix)
+  // Channel-level summary (aggregated from room type Ãƒâ€” channel matrix)
   const channelSummary = useMemo(() => {
     const out = {};
     BOOKING_CHANNELS.forEach((ch) => {
@@ -375,7 +375,7 @@ export default function DailyRatePage({ reservations = [] }) {
       justifyContent: "space-between",
       alignItems: "center",
       marginBottom: "24px",
-      border: "1px solid rgba(180, 83, 9, 0.22)",
+      border: "1px solid rgba(15, 125, 138, 0.22)",
       minHeight: "96px",
     },
     logoImage: {
@@ -383,8 +383,11 @@ export default function DailyRatePage({ reservations = [] }) {
       height: "72px",
       objectFit: "cover",
       borderRadius: "50%",
-      border: "3px solid rgba(180, 83, 9, 0.35)",
-      boxShadow: "0 6px 16px rgba(120, 53, 15, 0.15)",
+      background: "#ffffff",
+      padding: "6px",
+      boxSizing: "border-box",
+      border: "3px solid rgba(42, 165, 184, 0.24)",
+      boxShadow: "0 0 0 2px rgba(42, 165, 184, 0.1)",
     },
     card: {
       background: theme.card,
@@ -464,10 +467,10 @@ export default function DailyRatePage({ reservations = [] }) {
     <div style={styles.container}>
       <div style={styles.headerCard}>
         <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
-          <img src={HOTEL_LOGO} alt="Ocean Blue Lagoon" style={styles.logoImage} onError={(e) => (e.target.style.display = "none")} />
+          <img src={HOTEL_LOGO} alt="South Ari Lodge" style={styles.logoImage} onError={(e) => (e.target.style.display = "none")} />
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-            <h1 className="app-page-title">Ocean Blue Lagoon</h1>
-            <span className="app-page-subtitle" style={{ marginTop: "5px" }}>Maldives</span>
+            <h1 className="app-page-title">South Ari Lodge</h1>
+            <span className="app-page-subtitle" style={{ marginTop: "5px" }}>Maldive</span>
           </div>
         </div>
         <div style={{ position: "absolute", left: "50%", transform: "translateX(-50%)", display: "flex", alignItems: "center", gap: "10px" }}>
@@ -483,7 +486,7 @@ export default function DailyRatePage({ reservations = [] }) {
       </div>
 
       <div style={{ ...styles.card, marginBottom: "24px" }}>
-        <div style={{ ...styles.cardHeader, background: "linear-gradient(135deg, #b45309 0%, #92400e 100%)" }}>
+        <div style={{ ...styles.cardHeader, background: "linear-gradient(135deg, #0f7d8a 0%, #0b5f6a 100%)" }}>
           <FaChartLine /> Rate analysis from reservations
         </div>
         <div style={{ padding: "20px 24px" }}>
@@ -745,7 +748,7 @@ export default function DailyRatePage({ reservations = [] }) {
 
       {/* Room type × Channel: RN, Min / Avg / Max rate (secondary theme) */}
       <div style={{ ...styles.card, marginBottom: "24px" }}>
-        <div style={{ ...styles.cardHeader, background: "linear-gradient(135deg, #92400e 0%, #78350f 100%)" }}>
+        <div style={{ ...styles.cardHeader, background: "linear-gradient(135deg, #0b5f6a 0%, #0a4f5b 100%)" }}>
           <FaChartLine /> Room type × Channel — RN, Min / Avg / Max rate by channel
         </div>
         <div style={{ padding: "20px 24px", overflowX: "auto" }}>
@@ -757,7 +760,7 @@ export default function DailyRatePage({ reservations = [] }) {
               <tr style={styles.tableHead}>
                 <th style={{ textAlign: "left", padding: "10px 12px", color: theme.textSub, fontWeight: "600", position: "sticky", left: 0, background: "linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)" }}>Room type</th>
                 {BOOKING_CHANNELS.map((ch) => (
-                  <th key={ch} colSpan={4} style={{ padding: "10px 12px", color: "#b45309", fontWeight: "600", textAlign: "center", borderLeft: `1px solid ${theme.border}` }}>
+                  <th key={ch} colSpan={4} style={{ padding: "10px 12px", color: "#0f7d8a", fontWeight: "600", textAlign: "center", borderLeft: `1px solid ${theme.border}` }}>
                     {ch}
                   </th>
                 ))}
@@ -822,3 +825,6 @@ export default function DailyRatePage({ reservations = [] }) {
     </div>
   );
 }
+
+
+

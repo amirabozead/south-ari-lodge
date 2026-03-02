@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-// استيراد المكتبات (تأكد من وجودها في مشروعك)
+// Ã˜Â§Ã˜Â³Ã˜ÂªÃ™Å Ã˜Â±Ã˜Â§Ã˜Â¯ Ã˜Â§Ã™â€žÃ™â€¦Ã™Æ’Ã˜ÂªÃ˜Â¨Ã˜Â§Ã˜Âª (Ã˜ÂªÃ˜Â£Ã™Æ’Ã˜Â¯ Ã™â€¦Ã™â€  Ã™Ë†Ã˜Â¬Ã™Ë†Ã˜Â¯Ã™â€¡Ã˜Â§ Ã™ÂÃ™Å  Ã™â€¦Ã˜Â´Ã˜Â±Ã™Ë†Ã˜Â¹Ã™Æ’)
 import 'flag-icons/css/flag-icons.min.css';
 import {
   FaChartLine, FaMoneyBillWave, FaBed, FaPercent, FaCalendarAlt, 
@@ -23,13 +23,13 @@ ChartJS.register(
 
 const HOTEL_LOGO = "/logo.png"; 
 
-// --- الثوابت والألوان (كما في الملف الأصلي) ---
+// --- Ã˜Â§Ã™â€žÃ˜Â«Ã™Ë†Ã˜Â§Ã˜Â¨Ã˜Âª Ã™Ë†Ã˜Â§Ã™â€žÃ˜Â£Ã™â€žÃ™Ë†Ã˜Â§Ã™â€  (Ã™Æ’Ã™â€¦Ã˜Â§ Ã™ÂÃ™Å  Ã˜Â§Ã™â€žÃ™â€¦Ã™â€žÃ™Â Ã˜Â§Ã™â€žÃ˜Â£Ã˜ÂµÃ™â€žÃ™Å ) ---
 const theme = {
-  primary: "#b45309",    
+  primary: "#0f7d8a",    
   secondary: "#6366f1",  
   success: "#10b981",    
   danger: "#f43f5e",     
-  warning: "#f59e0b",    
+  warning: "#4bc3d3",    
   bg: "#f8fafc",         
   textMain: "#1e293b",   
   textSub: "#64748b",    
@@ -75,7 +75,7 @@ const marketSegments = {
   "Italy": { value: 45, color: "#3b82f6", name: "Italy" }, // Blue
   "China": { value: 30, color: "#ef4444", name: "China" }, // Red
   "Russia": { value: 25, color: "#10b981", name: "Russia" }, // Green
-  "Germany": { value: 20, color: "#f59e0b", name: "Germany" }, // Orange/Yellow
+  "Germany": { value: 20, color: "#4bc3d3", name: "Germany" }, // Orange/Yellow
   "USA": { value: 10, color: "#a855f7", name: "USA" } // Purple
 };
 
@@ -165,7 +165,7 @@ function computeKpiForDateRange(reservationsArr, roomsArr, expensesArr, extraRev
     return Math.max(0, Math.round((b - a) / (1000 * 60 * 60 * 24)));
   };
 
-  // Reservation revenue (room + F&B subtotal) + proportional taxes — same definition as Reports "revenue"
+  // Reservation revenue (room + F&B subtotal) + proportional taxes Ã¢â‚¬â€ same definition as Reports "revenue"
   let roomRev = 0;
   let roomNightsSold = 0;
   let totalTax = 0;
@@ -328,7 +328,7 @@ function getTrendSegments(period, customStart, customEnd, selectedMonth) {
   return segments;
 }
 
-// --- المكون الرئيسي ---
+// --- Ã˜Â§Ã™â€žÃ™â€¦Ã™Æ’Ã™Ë†Ã™â€  Ã˜Â§Ã™â€žÃ˜Â±Ã˜Â¦Ã™Å Ã˜Â³Ã™Å  ---
 export default function DashboardPage({ reservations = [], rooms = [], expenses = [], extraRevenues = [] }) {
   // Ensure we always work with arrays (App may pass objects/maps during cloud sync)
   const reservationsArr = (() => {
@@ -455,7 +455,7 @@ export default function DashboardPage({ reservations = [], rooms = [], expenses 
       return Math.max(0, Math.round((b - a) / (1000 * 60 * 60 * 24)));
     };
 
-    // Reservation revenue (room + F&B subtotal) + proportional taxes — same definition as Reports "revenue"
+    // Reservation revenue (room + F&B subtotal) + proportional taxes Ã¢â‚¬â€ same definition as Reports "revenue"
     let roomRev = 0;
     let roomNightsSold = 0;
     let totalTax = 0;
@@ -578,7 +578,7 @@ export default function DashboardPage({ reservations = [], rooms = [], expenses 
         label: selectedTrendKpi,
         data: values,
         borderColor: theme.primary,
-        backgroundColor: "rgba(180, 83, 9, 0.08)",
+        backgroundColor: "rgba(15, 125, 138, 0.08)",
         borderWidth: 3,
         fill: true,
         tension: 0.4,
@@ -646,7 +646,7 @@ headerCard: {
         justifyContent: "space-between",
         alignItems: "center",
         marginBottom: "24px",
-        border: "1px solid rgba(180, 83, 9, 0.22)",
+        border: "1px solid rgba(15, 125, 138, 0.22)",
         minHeight: "96px"
     },
     logoImage: {
@@ -654,17 +654,20 @@ headerCard: {
         height: "72px",
         objectFit: "cover",
         borderRadius: "50%",
-        border: "3px solid rgba(180, 83, 9, 0.35)", 
-        boxShadow: "0 6px 16px rgba(120, 53, 15, 0.15)", 
+        background: "#ffffff",
+        padding: "6px",
+        boxSizing: "border-box",
+        border: "3px solid rgba(42, 165, 184, 0.24)",
+        boxShadow: "0 0 0 2px rgba(42, 165, 184, 0.1)",
     },
     pillContainer: {
         background: "#fff",
         padding: "5px",
         borderRadius: "50px",
-        boxShadow: "0 2px 10px rgba(120, 53, 15, 0.08)",
+        boxShadow: "0 2px 10px rgba(11, 95, 106, 0.08)",
         display: "flex",
         gap: "4px",
-        border: "1px solid rgba(180, 83, 9, 0.22)"
+        border: "1px solid rgba(15, 125, 138, 0.22)"
     },
     pillButton: (active) => ({
         padding: "8px 16px",
@@ -674,16 +677,16 @@ headerCard: {
         fontWeight: "600",
         fontSize: "12px",
         transition: "0.2s",
-        background: active ? "#b45309" : "transparent",
+        background: active ? "#0f7d8a" : "transparent",
         color: active ? "#fff" : "#54716e"
     }),
-    // حاوية الجزء الأيمن (الأزرار + التاريخ تحتها)
+    // Ã˜Â­Ã˜Â§Ã™Ë†Ã™Å Ã˜Â© Ã˜Â§Ã™â€žÃ˜Â¬Ã˜Â²Ã˜Â¡ Ã˜Â§Ã™â€žÃ˜Â£Ã™Å Ã™â€¦Ã™â€  (Ã˜Â§Ã™â€žÃ˜Â£Ã˜Â²Ã˜Â±Ã˜Â§Ã˜Â± + Ã˜Â§Ã™â€žÃ˜ÂªÃ˜Â§Ã˜Â±Ã™Å Ã˜Â® Ã˜ÂªÃ˜Â­Ã˜ÂªÃ™â€¡Ã˜Â§)
     rightSection: {
         display: "flex",
         flexDirection: "column",
-        alignItems: "flex-end", // محاذاة لليمين
-        gap: "10px", // مسافة بين الأزرار والتاريخ
-        zIndex: 2 // لضمان ظهورها فوق أي شيء
+        alignItems: "flex-end", // Ã™â€¦Ã˜Â­Ã˜Â§Ã˜Â°Ã˜Â§Ã˜Â© Ã™â€žÃ™â€žÃ™Å Ã™â€¦Ã™Å Ã™â€ 
+        gap: "10px", // Ã™â€¦Ã˜Â³Ã˜Â§Ã™ÂÃ˜Â© Ã˜Â¨Ã™Å Ã™â€  Ã˜Â§Ã™â€žÃ˜Â£Ã˜Â²Ã˜Â±Ã˜Â§Ã˜Â± Ã™Ë†Ã˜Â§Ã™â€žÃ˜ÂªÃ˜Â§Ã˜Â±Ã™Å Ã˜Â®
+        zIndex: 2 // Ã™â€žÃ˜Â¶Ã™â€¦Ã˜Â§Ã™â€  Ã˜Â¸Ã™â€¡Ã™Ë†Ã˜Â±Ã™â€¡Ã˜Â§ Ã™ÂÃ™Ë†Ã™â€š Ã˜Â£Ã™Å  Ã˜Â´Ã™Å Ã˜Â¡
     },
     dateRow: {
         display: "flex",
@@ -715,22 +718,22 @@ headerCard: {
       overflowX: "hidden"
     }}>
       
-      {/* HEADER (نفس هيكلية الملف الأصلي مع تعديل الترتيب العمودي لليمين) */}
+      {/* HEADER (Ã™â€ Ã™ÂÃ˜Â³ Ã™â€¡Ã™Å Ã™Æ’Ã™â€žÃ™Å Ã˜Â© Ã˜Â§Ã™â€žÃ™â€¦Ã™â€žÃ™Â Ã˜Â§Ã™â€žÃ˜Â£Ã˜ÂµÃ™â€žÃ™Å  Ã™â€¦Ã˜Â¹ Ã˜ÂªÃ˜Â¹Ã˜Â¯Ã™Å Ã™â€ž Ã˜Â§Ã™â€žÃ˜ÂªÃ˜Â±Ã˜ÂªÃ™Å Ã˜Â¨ Ã˜Â§Ã™â€žÃ˜Â¹Ã™â€¦Ã™Ë†Ã˜Â¯Ã™Å  Ã™â€žÃ™â€žÃ™Å Ã™â€¦Ã™Å Ã™â€ ) */}
       <div style={headerStyles.headerCard}>
         
         {/* Left: Logo & Hotel Name */}
         <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
-          <img src={HOTEL_LOGO} alt="Ocean Blue Lagoon" style={headerStyles.logoImage} onError={(e) => e.target.style.display='none'} />
+          <img src={HOTEL_LOGO} alt="South Ari Lodge" style={headerStyles.logoImage} onError={(e) => e.target.style.display='none'} />
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-            <h1 className="app-page-title">Ocean Blue Lagoon</h1>
-            <span className="app-page-subtitle" style={{ marginTop: "5px" }}>Maldives</span>
+            <h1 className="app-page-title">South Ari Lodge</h1>
+            <span className="app-page-subtitle" style={{ marginTop: "5px" }}>Maldive</span>
           </div>
         </div>
 
         {/* Center: Intelligence Center (Absolute) */}
         <div style={{ position: "absolute", left: "50%", transform: "translateX(-50%)", display: "flex", alignItems: "center", gap: "10px" }}>
            <span className="app-page-address" style={{ fontSize: "22px", fontWeight: "600", color: "#0f172a", lineHeight: "1" }}>Intelligence Center</span>
-           <FaChartLine style={{ fontSize: "22px", color: "#b45309", opacity: 0.95 }} />
+           <FaChartLine style={{ fontSize: "22px", color: "#0f7d8a", opacity: 0.95 }} />
         </div>
         
         {/* Right: Controls (Buttons ABOVE, Inputs BELOW) */}
@@ -875,7 +878,7 @@ headerCard: {
                       data: kpi.topNationalitiesData.map(item => item.count),
                       backgroundColor: kpi.topNationalitiesData.map((_, idx) => {
                         const colors = [
-                          "#3b82f6", "#ef4444", "#10b981", "#f59e0b", "#a855f7", 
+                          "#3b82f6", "#ef4444", "#10b981", "#4bc3d3", "#a855f7", 
                           "#f43f5e", "#6366f1", "#14b8a6", "#f97316", "#8b5cf6",
                           "#ec4899", "#06b6d4"
                         ];
@@ -975,7 +978,7 @@ headerCard: {
               }}>
                 {kpi.topNationalitiesData.map((item, idx) => {
                   const colors = [
-                    "#3b82f6", "#ef4444", "#10b981", "#f59e0b", "#a855f7", 
+                    "#3b82f6", "#ef4444", "#10b981", "#4bc3d3", "#a855f7", 
                     "#f43f5e", "#6366f1", "#14b8a6", "#f97316", "#8b5cf6",
                     "#ec4899", "#06b6d4"
                   ];
@@ -1070,20 +1073,20 @@ headerCard: {
         <div style={{ gridColumn: "span 3", ...cardStyle, padding: "24px" }}>
           <h3 style={sectionTitle}>Revenue Mix</h3>
           <div style={{ height: "140px", position: "relative" }}>
-            <Doughnut data={getDoughnutData(kpi.revData, ["#b45309", "#10b981", "#a855f7", "#f43f5e", "#f97316", "#64748b"])} options={doughnutOptions} />
+            <Doughnut data={getDoughnutData(kpi.revData, ["#0f7d8a", "#10b981", "#a855f7", "#f43f5e", "#f97316", "#64748b"])} options={doughnutOptions} />
           </div>
           <div style={{ marginTop: "20px" }}>
-             <IconDataGrid data={kpi.revData} colors={["#b45309", "#10b981", "#a855f7", "#f43f5e", "#f97316", "#64748b"]} />
+             <IconDataGrid data={kpi.revData} colors={["#0f7d8a", "#10b981", "#a855f7", "#f43f5e", "#f97316", "#64748b"]} />
           </div>
         </div>
 
         <div style={{ gridColumn: "span 3", ...cardStyle, padding: "24px", borderTop: `4px solid ${theme.danger}` }}>
           <h3 style={sectionTitle}>Expense Mix</h3>
           <div style={{ height: "140px", position: "relative" }}>
-            <Doughnut data={getDoughnutData(kpi.expData, ["#6366f1", "#f59e0b", "#eab308", "#b45309", "#10b981", "#94a3b8"])} options={doughnutOptions} />
+            <Doughnut data={getDoughnutData(kpi.expData, ["#6366f1", "#4bc3d3", "#eab308", "#0f7d8a", "#10b981", "#94a3b8"])} options={doughnutOptions} />
           </div>
           <div style={{ marginTop: "20px" }}>
-             <IconDataGrid data={kpi.expData} colors={["#6366f1", "#f59e0b", "#eab308", "#b45309", "#10b981", "#94a3b8"]} />
+             <IconDataGrid data={kpi.expData} colors={["#6366f1", "#4bc3d3", "#eab308", "#0f7d8a", "#10b981", "#94a3b8"]} />
           </div>
         </div>
 
@@ -1092,7 +1095,7 @@ headerCard: {
   );
 }
 
-// --- المكونات المساعدة ---
+// --- Ã˜Â§Ã™â€žÃ™â€¦Ã™Æ’Ã™Ë†Ã™â€ Ã˜Â§Ã˜Âª Ã˜Â§Ã™â€žÃ™â€¦Ã˜Â³Ã˜Â§Ã˜Â¹Ã˜Â¯Ã˜Â© ---
 
 function DataGrid({ data }) {
     return (
@@ -1158,3 +1161,5 @@ const sectionTitle = { fontSize: "16px", fontWeight: "900", color: theme.textMai
 const chartOptions = { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } };
 const doughnutOptions = { cutout: "75%", plugins: { legend: { display: false } }, responsive: true, maintainAspectRatio: false };
 const getDoughnutData = (data, colors) => ({ labels: Object.keys(data), datasets: [{ data: Object.values(data), backgroundColor: colors, borderWidth: 0 }] });
+
+

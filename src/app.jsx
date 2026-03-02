@@ -106,7 +106,7 @@ const pickNumPreferNonZero = (...vals) => {
   return sawZero ? 0 : 0;
 };
 
-// Packages reader (bb/hb/fb) — fixes the "0 overrides real value" bug.
+// Packages reader (bb/hb/fb) Ã¢â‚¬â€ fixes the "0 overrides real value" bug.
 // DailyRatePage saves packages: { BB, HB, FB } (uppercase), so we must read both cases.
 const readPkg = (r, key) => {
   const k = String(key || "").toLowerCase(); // bb|hb|fb
@@ -184,7 +184,7 @@ const upsertDailyRatesSafe = async (sb, rows) => {
 
 
 // 1. Components
-import Sidebar from "./components/Sidebar"; // الـ Sidebar الجديد
+import Sidebar from "./components/Sidebar"; // Ã˜Â§Ã™â€žÃ™â‚¬ Sidebar Ã˜Â§Ã™â€žÃ˜Â¬Ã˜Â¯Ã™Å Ã˜Â¯
 
 // 2. Pages Components
 import DashboardPage from "./components/DashboardPage";
@@ -260,9 +260,9 @@ class PageErrorBoundary extends React.Component {
           padding: 16, borderRadius: 12, border: "1px solid rgba(0,0,0,0.12)", background: "rgba(255,255,255,0.9)",
           maxWidth: 860
         }}>
-          <h2 style={{ margin: 0, fontSize: 18 }}>حصل خطأ في الصفحة</h2>
+          <h2 style={{ margin: 0, fontSize: 18 }}>Page error</h2>
           <p style={{ marginTop: 8, marginBottom: 8, opacity: 0.9 }}>
-            ده سبب “الشاشة البيضا”. انسخ الرسالة دي وابعتها لي علشان أصلّحها بسرعة.
+            Something went wrong while rendering this page. Copy the message below and share it so we can fix it quickly.
           </p>
           <pre style={{ whiteSpace: "pre-wrap", wordBreak: "break-word", margin: 0, padding: 12, borderRadius: 10, background: "rgba(0,0,0,0.06)" }}>
             {msg}
@@ -299,17 +299,22 @@ function SupabaseLoginInline({ supabase, onLogin, onOpenCloudSettings }) {
   const [err, setErr] = useState("");
 
   const settings = storeLoad("ocean_settings_v1") || {};
-  const hotelName = settings.hotelName || "Ocean Blue Lagoon";
+  const hotelName = settings.hotelName || "South Ari Lodge";
   const logoUrl = settings.logoUrl || "/logo.png";
   const BG_IMAGE = "/maldives.jpg";
 
   const normalizeEmail = (v) => {
     const s = String(v || "").trim();
     if (!s) return "";
-    // لو كتب Email صريح
-    if (s.includes("@")) return s.toLowerCase();
-    // لو كتب Employee ID
-    return `${s}@oceanstay.local`;
+    // Ã™â€žÃ™Ë† Ã™Æ’Ã˜ÂªÃ˜Â¨ Email Ã˜ÂµÃ˜Â±Ã™Å Ã˜Â­
+    if (s.includes("@")) {
+      return s
+        .toLowerCase()
+        .replace(/@southarilodge\.local$/i, "@southarilodge.com")
+        .replace(/@oceanstay\.local$/i, "@southarilodge.com");
+    }
+    // Ã™â€žÃ™Ë† Ã™Æ’Ã˜ÂªÃ˜Â¨ Employee ID
+    return `${s}@southarilodge.com`;
   };
 
   const handleLogin = async () => {
@@ -332,7 +337,7 @@ function SupabaseLoginInline({ supabase, onLogin, onOpenCloudSettings }) {
       const authUser = data?.user;
       if (!authUser?.id) throw new Error("Auth user not returned.");
 
-      // اقرأ ملف المستخدم من app_users
+      // Ã˜Â§Ã™â€šÃ˜Â±Ã˜Â£ Ã™â€¦Ã™â€žÃ™Â Ã˜Â§Ã™â€žÃ™â€¦Ã˜Â³Ã˜ÂªÃ˜Â®Ã˜Â¯Ã™â€¦ Ã™â€¦Ã™â€  app_users
       let profile = null;
       try {
         const { data: p, error: pErr } = await supabase
@@ -344,11 +349,11 @@ function SupabaseLoginInline({ supabase, onLogin, onOpenCloudSettings }) {
         if (pErr) throw pErr;
         profile = p || null;
       } catch (e) {
-        // لو الجدول مش جاهز/سياسات… نسيبها هنا
+        // Ã™â€žÃ™Ë† Ã˜Â§Ã™â€žÃ˜Â¬Ã˜Â¯Ã™Ë†Ã™â€ž Ã™â€¦Ã˜Â´ Ã˜Â¬Ã˜Â§Ã™â€¡Ã˜Â²/Ã˜Â³Ã™Å Ã˜Â§Ã˜Â³Ã˜Â§Ã˜ÂªÃ¢â‚¬Â¦ Ã™â€ Ã˜Â³Ã™Å Ã˜Â¨Ã™â€¡Ã˜Â§ Ã™â€¡Ã™â€ Ã˜Â§
         console.warn("Profile read error:", e);
       }
 
-      // لو مفيش profile، اعمل واحد افتراضي (اختياري لكن مفيد)
+      // Ã™â€žÃ™Ë† Ã™â€¦Ã™ÂÃ™Å Ã˜Â´ profileÃ˜Å’ Ã˜Â§Ã˜Â¹Ã™â€¦Ã™â€ž Ã™Ë†Ã˜Â§Ã˜Â­Ã˜Â¯ Ã˜Â§Ã™ÂÃ˜ÂªÃ˜Â±Ã˜Â§Ã˜Â¶Ã™Å  (Ã˜Â§Ã˜Â®Ã˜ÂªÃ™Å Ã˜Â§Ã˜Â±Ã™Å  Ã™â€žÃ™Æ’Ã™â€  Ã™â€¦Ã™ÂÃ™Å Ã˜Â¯)
       if (!profile) {
         try {
           const fallback = {
@@ -366,7 +371,7 @@ function SupabaseLoginInline({ supabase, onLogin, onOpenCloudSettings }) {
         }
       }
 
-      // دخّل اليوزر في سيشن التطبيق
+      // Ã˜Â¯Ã˜Â®Ã™â€˜Ã™â€ž Ã˜Â§Ã™â€žÃ™Å Ã™Ë†Ã˜Â²Ã˜Â± Ã™ÂÃ™Å  Ã˜Â³Ã™Å Ã˜Â´Ã™â€  Ã˜Â§Ã™â€žÃ˜ÂªÃ˜Â·Ã˜Â¨Ã™Å Ã™â€š
       onLogin({
         id: profile.id,
         email: profile.email || authUser.email,
@@ -447,9 +452,12 @@ function SupabaseLoginInline({ supabase, onLogin, onOpenCloudSettings }) {
       height: 88px;
       border-radius: 50%;
       object-fit: cover;
-      border: 3px solid rgba(255, 255, 255, 0.25);
+      background: #ffffff;
+      padding: 6px;
+      box-sizing: border-box;
+      border: 3px solid rgba(42, 165, 184, 0.24);
       margin-bottom: 28px;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 0 0 2px rgba(42, 165, 184, 0.1);
     }
 
     .brand-side .brand-name {
@@ -531,9 +539,12 @@ function SupabaseLoginInline({ supabase, onLogin, onOpenCloudSettings }) {
       height: 88px;
       border-radius: 50%;
       object-fit: cover;
-      border: 3px solid rgba(30, 64, 175, 0.15);
+      background: #ffffff;
+      padding: 6px;
+      box-sizing: border-box;
+      border: 3px solid rgba(42, 165, 184, 0.24);
       display: block;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 0 0 2px rgba(42, 165, 184, 0.1);
     }
 
     .form-title {
@@ -591,7 +602,7 @@ function SupabaseLoginInline({ supabase, onLogin, onOpenCloudSettings }) {
       content: '';
       width: 3px;
       height: 12px;
-      background: linear-gradient(180deg, #b45309 0%, #92400e 100%);
+      background: linear-gradient(180deg, #1493a4 0%, #0b5f6a 100%);
       border-radius: 2px;
     }
 
@@ -615,9 +626,9 @@ function SupabaseLoginInline({ supabase, onLogin, onOpenCloudSettings }) {
     }
 
     .input-field:focus {
-      border-color: #b45309;
+      border-color: #1493a4;
       background: #fff;
-      box-shadow: 0 0 0 4px rgba(30, 64, 175, 0.1), 0 2px 8px rgba(30, 64, 175, 0.08);
+      box-shadow: 0 0 0 4px rgba(42, 165, 184, 0.16), 0 2px 8px rgba(95, 127, 52, 0.1);
       outline: none;
       transform: translateY(-1px);
     }
@@ -630,7 +641,7 @@ function SupabaseLoginInline({ supabase, onLogin, onOpenCloudSettings }) {
     .login-btn {
       width: 100%;
       padding: 17px;
-      background: linear-gradient(180deg, #b45309 0%, #92400e 100%);
+      background: linear-gradient(180deg, #1493a4 0%, #0b5f6a 100%);
       color: #fff;
       font-weight: 700;
       font-size: 15px;
@@ -641,7 +652,7 @@ function SupabaseLoginInline({ supabase, onLogin, onOpenCloudSettings }) {
       margin-top: 8px;
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      box-shadow: 0 4px 16px rgba(30, 64, 175, 0.4), 0 2px 4px rgba(30, 64, 175, 0.2);
+      box-shadow: 0 4px 16px rgba(11, 95, 106, 0.35), 0 2px 4px rgba(11, 95, 106, 0.2);
       position: relative;
       overflow: hidden;
     }
@@ -656,9 +667,9 @@ function SupabaseLoginInline({ supabase, onLogin, onOpenCloudSettings }) {
     }
 
     .login-btn:hover {
-      background: linear-gradient(180deg, #c2410c 0%, #b45309 100%);
+      background: linear-gradient(180deg, #2aa5b8 0%, #0f7d8a 100%);
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(30, 64, 175, 0.45), 0 4px 8px rgba(30, 64, 175, 0.25);
+      box-shadow: 0 8px 24px rgba(11, 95, 106, 0.4), 0 4px 8px rgba(11, 95, 106, 0.24);
     }
 
     .login-btn:hover::before {
@@ -667,7 +678,7 @@ function SupabaseLoginInline({ supabase, onLogin, onOpenCloudSettings }) {
 
     .login-btn:active {
       transform: translateY(0);
-      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.35);
+      box-shadow: 0 4px 12px rgba(11, 95, 106, 0.3);
     }
 
     .login-btn:disabled {
@@ -695,7 +706,7 @@ function SupabaseLoginInline({ supabase, onLogin, onOpenCloudSettings }) {
 
     .settings-btn:hover {
       background: #f8fafc;
-      color: #b45309;
+      color: #0b5f6a;
       border-color: #cbd5e1;
       transform: translateY(-1px);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
@@ -758,7 +769,7 @@ function SupabaseLoginInline({ supabase, onLogin, onOpenCloudSettings }) {
               onError={(e) => (e.target.style.display = "none")}
             />
             <h1 className="brand-name">{hotelName}</h1>
-            <p className="brand-tagline">Maldives</p>
+            <p className="brand-tagline">Maldive</p>
             <p className="brand-footer">Cloud Authentication · Secure Access</p>
           </div>
         </div>
@@ -789,7 +800,7 @@ function SupabaseLoginInline({ supabase, onLogin, onOpenCloudSettings }) {
                   value={employeeOrEmail}
                   onChange={(e) => setEmployeeOrEmail(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && !busy && handleLogin()}
-                  placeholder="admin OR admin@oceanstay.local"
+                  placeholder="hany OR hany@southarilodge.com"
                 />
               </div>
 
@@ -828,7 +839,7 @@ function loadSupabaseCfg() {
     const envUrl = (typeof import.meta !== "undefined" && import.meta.env && (import.meta.env.VITE_SUPABASE_URL || "")) || "";
     const envAnon = (typeof import.meta !== "undefined" && import.meta.env && (import.meta.env.VITE_SUPABASE_ANON_KEY || "")) || "";
 
-    // Prefer env when set. Vercel: add VITE_SUPABASE_URL + VITE_SUPABASE_ANON_KEY in Project → Environment Variables, then redeploy.
+    // Prefer env when set. Vercel: add VITE_SUPABASE_URL + VITE_SUPABASE_ANON_KEY in Project Ã¢â€ â€™ Environment Variables, then redeploy.
     const useEnv = (envUrl || "").trim().length > 0 && (envAnon || "").trim().length > 0;
     let url = useEnv ? (envUrl || "").trim() : (raw.url || "").trim();
     let anonKey = useEnv ? (envAnon || "").trim() : (raw.anon || raw.anonKey || raw.key || "").trim();
@@ -1045,7 +1056,7 @@ export default function App() {
   );
   
   const updateExpenses = (newExpenses) => {
-  // ثبّت ids
+  // Ã˜Â«Ã˜Â¨Ã™â€˜Ã˜Âª ids
   const withIds = (newExpenses || []).map((x) => ({
     ...x,
     id: x.id || (crypto?.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random())),
@@ -1150,20 +1161,20 @@ export default function App() {
     }
     return [];
   });
-  const prevDailyRatesRef = useRef(null);
+  const prevDailyRatesRef = useRef([]);
 
 const updateDailyRates = (next) => {
   setDailyRates((prev) => {
-    // 1) احسب النسخة الجديدة بدون ما تمسح القديم بالغلط
+    // 1) Ã˜Â§Ã˜Â­Ã˜Â³Ã˜Â¨ Ã˜Â§Ã™â€žÃ™â€ Ã˜Â³Ã˜Â®Ã˜Â© Ã˜Â§Ã™â€žÃ˜Â¬Ã˜Â¯Ã™Å Ã˜Â¯Ã˜Â© Ã˜Â¨Ã˜Â¯Ã™Ë†Ã™â€  Ã™â€¦Ã˜Â§ Ã˜ÂªÃ™â€¦Ã˜Â³Ã˜Â­ Ã˜Â§Ã™â€žÃ™â€šÃ˜Â¯Ã™Å Ã™â€¦ Ã˜Â¨Ã˜Â§Ã™â€žÃ˜ÂºÃ™â€žÃ˜Â·
     const computed = typeof next === "function" ? next(prev) : next;
     const list = Array.isArray(computed) ? computed : (computed ? [computed] : []);
 
-    // 2) احفظ لوكال
+    // 2) Ã˜Â§Ã˜Â­Ã™ÂÃ˜Â¸ Ã™â€žÃ™Ë†Ã™Æ’Ã˜Â§Ã™â€ž
     storeSave("oceanstay_daily_rates_v1", list);
-    // (اختياري) لو عندك key قديم
+    // (Ã˜Â§Ã˜Â®Ã˜ÂªÃ™Å Ã˜Â§Ã˜Â±Ã™Å ) Ã™â€žÃ™Ë† Ã˜Â¹Ã™â€ Ã˜Â¯Ã™Æ’ key Ã™â€šÃ˜Â¯Ã™Å Ã™â€¦
     storeSave("oceanstay_daily_rates", list);
 
-    // 3) ارفع للسحابة (Row-based) بنفس أعمدة الجدول الحقيقي
+    // 3) Ã˜Â§Ã˜Â±Ã™ÂÃ˜Â¹ Ã™â€žÃ™â€žÃ˜Â³Ã˜Â­Ã˜Â§Ã˜Â¨Ã˜Â© (Row-based) Ã˜Â¨Ã™â€ Ã™ÂÃ˜Â³ Ã˜Â£Ã˜Â¹Ã™â€¦Ã˜Â¯Ã˜Â© Ã˜Â§Ã™â€žÃ˜Â¬Ã˜Â¯Ã™Ë†Ã™â€ž Ã˜Â§Ã™â€žÃ˜Â­Ã™â€šÃ™Å Ã™â€šÃ™Å 
     if (supabase && supabaseEnabled && (lsGet(SB_LS_CFG, null)?.push !== false)) {
       setTimeout(async () => {
         try {
@@ -1185,7 +1196,7 @@ const updateDailyRates = (next) => {
                 pkg_fb: readPkgMaybe(r, "fb"),
               };
             })
-            // امنع إرسال صفوف ناقصة
+            // Ã˜Â§Ã™â€¦Ã™â€ Ã˜Â¹ Ã˜Â¥Ã˜Â±Ã˜Â³Ã˜Â§Ã™â€ž Ã˜ÂµÃ™ÂÃ™Ë†Ã™Â Ã™â€ Ã˜Â§Ã™â€šÃ˜ÂµÃ˜Â©
             .filter((x) => x.room_type && x.date_from && x.date_to);
 
           if (!payloadClean.length) return; 
@@ -1330,10 +1341,73 @@ useEffect(() => {
   const [reservations, setReservations] = useState(
     () => storeLoad("oceanstay_reservations_v1") || []
   );
+  const prevReservationsRef = useRef([]);
+  const reservationsLocalDirtyUntilRef = useRef(0);
   const LS_KEY_RES = "oceanstay_reservations_v1";
+
+  // Pull latest reservations from Supabase while on Reservations page
+  // so cloud edits from other devices/users appear locally without reload.
+  const refreshReservationsFromCloud = () => {
+    const sb = getSupabaseClient();
+    const cfg = loadSupabaseCfg();
+    if (!sb || !cfg?.enabled || cfg.pull === false) return;
+    if (Date.now() < (reservationsLocalDirtyUntilRef.current || 0)) return;
+
+    (async () => {
+      try {
+        const parseReservationBlob = (blob) => {
+          if (!blob) return null;
+          if (typeof blob === "object") return blob;
+          if (typeof blob === "string") {
+            try {
+              return JSON.parse(blob);
+            } catch {
+              return null;
+            }
+          }
+          return null;
+        };
+
+        let cloudReservations = null;
+        const resRes = await sb.from("reservations").select("id,data,updated_at");
+        if (!resRes?.error) {
+          cloudReservations = (resRes?.data || [])
+            .map((r) => parseReservationBlob(r.data))
+            .filter(Boolean);
+        } else {
+          const resLegacy = await sb.from("reservations").select("external_id,payload,updated_at");
+          if (!resLegacy?.error) {
+            cloudReservations = (resLegacy?.data || [])
+              .map((r) => {
+                const payload = parseReservationBlob(r?.payload);
+                if (!payload) return null;
+                return payload?.id ? payload : { ...payload, id: r.external_id };
+              })
+              .filter(Boolean);
+          } else {
+            console.warn(
+              "Reservations refresh failed for both schemas:",
+              resRes?.error?.message || "id/data schema error",
+              "|",
+              resLegacy?.error?.message || "external_id/payload schema error"
+            );
+          }
+        }
+
+        if (Array.isArray(cloudReservations)) {
+          setReservations(cloudReservations);
+          storeSave(LS_KEY_RES, cloudReservations);
+          prevReservationsRef.current = cloudReservations;
+        }
+      } catch (e) {
+        console.warn("Reservations refresh error:", e?.message || e);
+      }
+    })();
+  };
 
   // Delete a reservation (used by ReservationsPage). Keeps local storage in sync.
   const handleDeleteReservation = (res) => {
+    reservationsLocalDirtyUntilRef.current = Date.now() + 6000;
     setReservations((prev) => {
       const next = (prev || []).filter(
         (x) => String(x?.id) !== String(res?.id)
@@ -1346,6 +1420,26 @@ useEffect(() => {
       return next;
     });
   };
+
+  // Keep Reservations page synced from cloud in near real-time.
+  useEffect(() => {
+    if (!cloudBootstrapped || page !== "reservations") return;
+
+    refreshReservationsFromCloud();
+    const onFocus = () => refreshReservationsFromCloud();
+    const onVisible = () => {
+      if (!document.hidden) refreshReservationsFromCloud();
+    };
+    const intervalId = setInterval(refreshReservationsFromCloud, 15000);
+
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      clearInterval(intervalId);
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [cloudBootstrapped, page]);
 
   // ================= AUTH & CONFIG =================
   const [users, setUsers] = useState(() => {
@@ -1372,7 +1466,7 @@ useEffect(() => {
 
 const supabase = useMemo(() => {
   if (!supabaseEnabled) return null;
-  return getSupabaseClient(); // ✅ singleton client
+  return getSupabaseClient(); // Ã¢Å“â€¦ singleton client
 }, [supabaseEnabled, sbCfg?.url, sbCfg?.anon]);
 
 
@@ -1419,10 +1513,18 @@ useEffect(() => {
         allowPull ? sb.from("ocean_oos_periods").select("id,room_number,start_date,end_date,reason,created_at,updated_at") : Promise.resolve({ data: [] }),
       ]);
 
-      const itemsCloud = (itemsRes?.data || []).map((r) => r.data).filter(Boolean);
-      const movesCloud = (movesRes?.data || []).map((r) => r.data).filter(Boolean);
-      const suppliersCloud = (suppliersRes?.data || []).map((r) => r.data).filter(Boolean);
-      const expensesCloud = (expRes?.data || []).map((r) => ({
+      const itemsCloud = itemsRes?.error
+        ? (storeItems || [])
+        : (itemsRes?.data || []).map((r) => r.data).filter(Boolean);
+      const movesCloud = movesRes?.error
+        ? (storeMoves || [])
+        : (movesRes?.data || []).map((r) => r.data).filter(Boolean);
+      const suppliersCloud = suppliersRes?.error
+        ? (storeSuppliers || [])
+        : (suppliersRes?.data || []).map((r) => r.data).filter(Boolean);
+      const expensesCloud = expRes?.error
+        ? (expenses || [])
+        : (expRes?.data || []).map((r) => ({
         id: r.id,
         date: (r.expense_date || "").toString().slice(0, 10),
         expense_date: (r.expense_date || "").toString().slice(0, 10),
@@ -1434,7 +1536,9 @@ useEffect(() => {
         ref: r.ref || "",
         updatedAt: r.updated_at || null,
       })).filter((x) => x.id && x.date);
-      const dailyRatesCloud = (drRes?.data || []).map((r) => ({
+      const dailyRatesCloud = drRes?.error
+        ? (dailyRates || [])
+        : (drRes?.data || []).map((r) => ({
         roomType: r.room_type,
         room_type: r.room_type,
         from: r.date_from,
@@ -1486,9 +1590,11 @@ useEffect(() => {
         }
       }
       if (extraRevRes?.error) {
-        console.warn("Extra revenues pull failed:", extraRevRes.error.message, "→ Run supabase_ocean_extra_revenues.sql in Supabase SQL Editor.");
+        console.warn("Extra revenues pull failed:", extraRevRes.error.message, "-> Run supabase_ocean_extra_revenues.sql in Supabase SQL Editor.");
       }
-      const extraRevenuesCloud = (extraRevRes?.data || []).map((r) => ({
+      const extraRevenuesCloud = extraRevRes?.error
+        ? (extraRevenues || [])
+        : (extraRevRes?.data || []).map((r) => ({
         id: r.id,
         date: (r.revenue_date || r.date || "").toString().slice(0, 10),
         type: r.type || "Services",
@@ -1499,9 +1605,11 @@ useEffect(() => {
       })).filter((x) => x.id);
       
       if (oosPeriodsRes?.error) {
-        console.warn("OOS periods pull failed:", oosPeriodsRes.error.message, "→ Run supabase_ocean_oos_periods.sql in Supabase SQL Editor.");
+        console.warn("OOS periods pull failed:", oosPeriodsRes.error.message, "-> Run supabase_ocean_oos_periods.sql in Supabase SQL Editor.");
       }
-      const oosPeriodsCloud = (oosPeriodsRes?.data || []).map((r) => ({
+      const oosPeriodsCloud = oosPeriodsRes?.error
+        ? (oosPeriods || [])
+        : (oosPeriodsRes?.data || []).map((r) => ({
         id: r.id,
         roomNumber: String(r.room_number || "").trim(),
         startDate: (r.start_date || "").toString().slice(0, 10),
@@ -1511,8 +1619,14 @@ useEffect(() => {
         updatedAt: r.updated_at || null,
       })).filter((x) => x.id && x.roomNumber && x.startDate && x.endDate);
 
-      // Apply Supabase → app: use cloud as source of truth so deletions in Supabase reflect in app on refresh
+      // Apply Supabase Ã¢â€ â€™ app: use cloud as source of truth so deletions in Supabase reflect in app on refresh
       if (!cancelled && allowPull) {
+        if (itemsRes?.error) console.warn("Store items pull failed; preserving local data.", itemsRes.error.message);
+        if (movesRes?.error) console.warn("Store moves pull failed; preserving local data.", movesRes.error.message);
+        if (suppliersRes?.error) console.warn("Store suppliers pull failed; preserving local data.", suppliersRes.error.message);
+        if (expRes?.error) console.warn("Expenses pull failed; preserving local data.", expRes.error.message);
+        if (drRes?.error) console.warn("Daily rates pull failed; preserving local data.", drRes.error.message);
+
         setStoreItems(itemsCloud);
         storeSave(LS_STORE_ITEMS, itemsCloud);
         setStoreMoves(movesCloud);
@@ -1533,11 +1647,11 @@ useEffect(() => {
             setReservations(reservationsCloud);
             storeSave("oceanstay_reservations_v1", reservationsCloud);
           } else {
-            console.warn("⚠️ Cloud sync skipped reservations: Cloud data is empty but local has", localReservations.length, "reservations. To prevent data loss, local reservations are preserved.");
+            console.warn("⚠ Cloud sync skipped reservations: Cloud data is empty but local has", localReservations.length, "reservations. To prevent data loss, local reservations are preserved.");
             // Still sync other data, but preserve local reservations
           }
         } else {
-          console.warn("⚠️ Reservations pull failed; preserving local reservations and skipping cloud overwrite.");
+          console.warn("⚠ Reservations pull failed; preserving local reservations and skipping cloud overwrite.");
         }
         
         setExtraRevenues(extraRevenuesCloud);
@@ -1705,7 +1819,7 @@ useEffect(() => {
   return () => { cancelled = true; };
 }, [cloudBootstrapped]);
 
-  // ✅ دالة الخروج (موجودة بالفعل وتم ربطها الآن)
+  // Ã¢Å“â€¦ Ã˜Â¯Ã˜Â§Ã™â€žÃ˜Â© Ã˜Â§Ã™â€žÃ˜Â®Ã˜Â±Ã™Ë†Ã˜Â¬ (Ã™â€¦Ã™Ë†Ã˜Â¬Ã™Ë†Ã˜Â¯Ã˜Â© Ã˜Â¨Ã˜Â§Ã™â€žÃ™ÂÃ˜Â¹Ã™â€ž Ã™Ë†Ã˜ÂªÃ™â€¦ Ã˜Â±Ã˜Â¨Ã˜Â·Ã™â€¡Ã˜Â§ Ã˜Â§Ã™â€žÃ˜Â¢Ã™â€ )
   const doLogout = async () => {
     if (supabase) await supabase.auth.signOut();
     localStorage.removeItem(SEC_LS_SESSION);
@@ -1777,6 +1891,7 @@ useEffect(() => {
   };
 
   const handleSaveReservation = (data) => {
+    reservationsLocalDirtyUntilRef.current = Date.now() + 6000;
     let next;
     if (editingIndex !== null) {
       next = [...reservations];
@@ -1896,8 +2011,24 @@ useEffect(() => {
     if (!cloudBootstrapped || !supabase || !supabaseEnabled) return;
     const saveRes = async () => {
       const localList = reservations || [];
-      // Safety: never wipe cloud when local list is empty (e.g. fresh browser before pull succeeds)
-      if (!localList.length) return;
+      const prevList = Array.isArray(prevReservationsRef.current) ? prevReservationsRef.current : [];
+      const hadPreviousLocalData = prevList.length > 0;
+      // Guard against accidental first-load wipe, but allow intentional clear-all
+      if (!localList.length) {
+        if (hadPreviousLocalData) {
+          try {
+            const { data: existing } = await supabase.from("reservations").select("id");
+            const idsToRemove = (existing || []).map((r) => r.id).filter(Boolean);
+            if (idsToRemove.length) {
+              await supabase.from("reservations").delete().in("id", idsToRemove);
+            }
+          } catch (e) {
+            console.warn("Reservations clear-all sync failed:", e?.message || e);
+          }
+        }
+        prevReservationsRef.current = localList;
+        return;
+      }
       const localIds = new Set(localList.filter((r) => r && r.id).map((r) => String(r.id)));
       const rows = localList
         .filter((r) => r && r.id)
@@ -1922,6 +2053,7 @@ useEffect(() => {
         if (idsToRemove.length) {
           await supabase.from("reservations").delete().in("id", idsToRemove);
         }
+        prevReservationsRef.current = localList;
         return;
       }
 
@@ -1937,6 +2069,7 @@ useEffect(() => {
         if (idsToRemoveLegacy.length) {
           await supabase.from("reservations").delete().in("external_id", idsToRemoveLegacy);
         }
+        prevReservationsRef.current = localList;
         return;
       }
 
@@ -2066,15 +2199,41 @@ useEffect(() => {
   if (!cloudBootstrapped || !supabase || !supabaseEnabled) return;
 
   const list = Array.isArray(dailyRates) ? dailyRates : (dailyRates ? [dailyRates] : []);
-  if (!list.length) return;
+  const prevListRaw = Array.isArray(prevDailyRatesRef.current)
+    ? prevDailyRatesRef.current
+    : (prevDailyRatesRef.current ? [prevDailyRatesRef.current] : []);
+  if (!list.length) {
+    if (prevListRaw.length) {
+      (async () => {
+        try {
+          const normKey = (r) => {
+            const rt = (r?.roomType ?? r?.room_type ?? r?.type ?? r?.room ?? "").toString().trim();
+            const df = toISODate(r?.from ?? r?.date_from ?? r?.dateFrom ?? r?.date_from);
+            let dt = toISODate(r?.to ?? r?.date_to ?? r?.dateTo ?? r?.date_to) || df;
+            if (df && dt && dt < df) dt = df;
+            return rt && df && dt ? { room_type: rt, date_from: df, date_to: dt } : null;
+          };
+          const removed = prevListRaw.map(normKey).filter(Boolean);
+          for (const r of removed) {
+            const del = await supabase.from("ocean_daily_rates").delete().match({
+              room_type: r.room_type,
+              date_from: r.date_from,
+              date_to: r.date_to,
+            });
+            if (del?.error) console.error("ocean_daily_rates delete error:", del.error);
+          }
+          prevDailyRatesRef.current = [];
+        } catch (e) {
+          console.error("ocean_daily_rates clear-all exception:", e);
+        }
+      })();
+    }
+    return;
+  }
 
   (async () => {
     try {
       // Detect deletions: if a rate was removed locally, delete it from Supabase too
-      const prevListRaw = Array.isArray(prevDailyRatesRef.current)
-        ? prevDailyRatesRef.current
-        : (prevDailyRatesRef.current ? [prevDailyRatesRef.current] : []);
-
       const normKey = (r) => {
         const rt = (r?.roomType ?? r?.room_type ?? r?.type ?? r?.room ?? "").toString().trim();
         const df = toISODate(r?.from ?? r?.date_from ?? r?.dateFrom ?? r?.date_from);
@@ -2103,7 +2262,7 @@ useEffect(() => {
             pkg_fb: readPkgMaybe(r, "fb"),
           };
         })
-        // مهم جدًا: امنع إرسال row بدون room_type أو date_from/date_to
+        // Ã™â€¦Ã™â€¡Ã™â€¦ Ã˜Â¬Ã˜Â¯Ã™â€¹Ã˜Â§: Ã˜Â§Ã™â€¦Ã™â€ Ã˜Â¹ Ã˜Â¥Ã˜Â±Ã˜Â³Ã˜Â§Ã™â€ž row Ã˜Â¨Ã˜Â¯Ã™Ë†Ã™â€  room_type Ã˜Â£Ã™Ë† date_from/date_to
         .filter((x) => x.room_type && x.date_from && x.date_to);
 
       if (!payloadClean.length) {
@@ -2236,7 +2395,7 @@ useEffect(() => {
   const exportBackup = () => {
     try {
       const payload = {
-        app: "Ocean Blue Lagoon Admin",
+        app: "South Ari Lodge Maldive Admin",
         schemaVersion: 1,
         exportedAt: new Date().toISOString(),
         keys: {},
@@ -2292,7 +2451,7 @@ useEffect(() => {
         String(data.app || "").toLowerCase().includes("stay");
       if (!isOceanStay) {
         const ok = window.confirm(
-          "This backup file doesn't look like Ocean Blue Lagoon Admin.\n\nDo you want to continue anyway?"
+          "This backup file doesn't look like South Ari Lodge Maldive Admin.\n\nDo you want to continue anyway?"
         );
         if (!ok) return;
       }
@@ -2346,7 +2505,7 @@ useEffect(() => {
     } catch (e) {
       console.error(e);
       alert(
-        "Restore failed. Make sure you selected a valid Ocean Blue Lagoon backup JSON file."
+        "Restore failed. Make sure you selected a valid South Ari Lodge Maldive backup JSON file."
       );
     }
   };
@@ -2400,7 +2559,7 @@ useEffect(() => {
             <button
               onClick={exportBackup}
               style={{
-                background: "#b45309",
+                background: "#0f7d8a",
                 color: "#fff",
                 border: "none",
                 padding: "10px 14px",
@@ -2487,7 +2646,7 @@ useEffect(() => {
 
   return (
     <div className="layout">
-      {/* SIDEBAR - ✅ تم ربط خاصية onLogout بدالة doLogout */}
+      {/* SIDEBAR - Ã¢Å“â€¦ Ã˜ÂªÃ™â€¦ Ã˜Â±Ã˜Â¨Ã˜Â· Ã˜Â®Ã˜Â§Ã˜ÂµÃ™Å Ã˜Â© onLogout Ã˜Â¨Ã˜Â¯Ã˜Â§Ã™â€žÃ˜Â© doLogout */}
       {/* Mobile Menu Button */}
       <button
         className="mobMenuBtn"
@@ -2617,7 +2776,7 @@ useEffect(() => {
               sbSaveCfg={sbSaveCfg}
             />
 
-            {/* ✅ Backup في آخر الصفحة */}
+            {/* Ã¢Å“â€¦ Backup Ã™ÂÃ™Å  Ã˜Â¢Ã˜Â®Ã˜Â± Ã˜Â§Ã™â€žÃ˜ÂµÃ™ÂÃ˜Â­Ã˜Â© */}
             <BackupRestorePanel />
           </>
         )}
@@ -2656,3 +2815,5 @@ useEffect(() => {
     </div>
   );
 }
+
+

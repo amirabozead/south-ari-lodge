@@ -18,7 +18,7 @@ export default function ReservationModal({
   const [pax, setPax] = useState(Number(initialData?.pax ?? 1));
   const [nationality, setNationality] = useState(initialData?.guest?.nationality || "");
   const [mealPlan, setMealPlan] = useState(String(initialData?.mealPlan || "BO").toUpperCase());
-  const [roomType, setRoomType] = useState(initialData?.room?.roomType || "Standard Double Room");
+  const [roomType, setRoomType] = useState(initialData?.room?.roomType || "Standard double room");
   const [channel, setChannel] = useState(initialData?.channel ?? initialData?.source ?? "Direct booking");
   const [paymentMethod, setPaymentMethod] = useState(initialData?.paymentMethod || "Cash");
   const [checkIn, setCheckIn] = useState(initialData?.stay?.checkIn || "");
@@ -46,7 +46,7 @@ export default function ReservationModal({
   // Room types come directly from BASE_ROOMS mapping (single source of truth).
   const availableRoomTypes = useMemo(() => {
     const types = [...new Set(BASE_ROOMS.map((r) => r.roomType))];
-    return types.length ? types : ["Standard Double Room"];
+    return types.length ? types : ["Standard double room"];
   }, []);
 
   // --- Logic: Room Availability ---
@@ -142,7 +142,7 @@ export default function ReservationModal({
     if (useManualRoomRate) {
       // Manual room rate per night (and optional manual F&B per night per person)
       const basePerNight = roundTo2(Number(manualRoomRatePerNight));
-      const mealAddonPerNight = roundTo2(fnbPerNightPerPax * paxNum); // F&B per night for room = rate × pax
+      const mealAddonPerNight = roundTo2(fnbPerNightPerPax * paxNum); // F&B per night for room = rate Ãƒâ€” pax
       for (let d = new Date(start); d < end; d.setDate(d.getDate() + 1)) {
         const nightStr = d.toISOString().slice(0, 10);
         const mealAddonTotal = mealAddonPerNight;
@@ -284,6 +284,19 @@ export default function ReservationModal({
     if (!paxNum || paxNum <= 0 || !Number.isInteger(paxNum)) {
       errors.push("Number of Pax must be a positive whole number");
     }
+
+    // Room validation against current inventory (1-10 only, with matching type)
+    const selectedRoom = String(roomNumber || "").trim();
+    if (!selectedRoom) {
+      errors.push("Room number is required");
+    } else {
+      const roomExistsForType = BASE_ROOMS.some(
+        (r) => String(r.roomNumber).trim() === selectedRoom && String(r.roomType) === String(roomType)
+      );
+      if (!roomExistsForType) {
+        errors.push("Selected room does not match the current room inventory");
+      }
+    }
     
     // Payment Method validation
     if (!paymentMethod || paymentMethod.trim() === "") {
@@ -306,8 +319,8 @@ export default function ReservationModal({
     }
 
     // Restriction: prevent double booking for same room and overlapping period
-    if (roomNumber && checkIn && checkOut) {
-      const newRoom = String(roomNumber).trim();
+    if (selectedRoom && checkIn && checkOut) {
+      const newRoom = selectedRoom;
       const newCiStr = String(checkIn).slice(0, 10);
       const newCoStr = String(checkOut).slice(0, 10);
       const newCi = new Date(`${newCiStr}T12:00:00`);
@@ -394,11 +407,11 @@ export default function ReservationModal({
         @keyframes modalFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         .ocean-modal-header { padding: 20px 35px; background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%); border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
         .reservation-modal-brand { display: flex; align-items: center; gap: 20px; }
-        .reservation-modal-brand .reservation-logo { width: 64px; height: 64px; object-fit: cover; border-radius: 50%; border: 3px solid #e0f2fe; box-shadow: 0 4px 6px rgba(0,0,0,0.1); flex-shrink: 0; }
+        .reservation-modal-brand .reservation-logo { width: 64px; height: 64px; object-fit: cover; border-radius: 50%; background: #ffffff; padding: 6px; box-sizing: border-box; border: 3px solid rgba(42, 165, 184, 0.24); box-shadow: 0 0 0 2px rgba(42, 165, 184, 0.1); flex-shrink: 0; }
         .reservation-modal-brand .brand-text { display: flex; flex-direction: column; align-items: flex-start; }
         .reservation-modal-brand .brand-name { margin: 0; color: var(--text); font-size: 28px; font-family: 'Dancing Script', cursive; font-weight: 600; letter-spacing: 0.5px; line-height: 1; }
         .reservation-modal-brand .brand-sub { font-size: 20px; font-family: 'Dancing Script', cursive; font-weight: 600; letter-spacing: 0.5px; color: var(--muted); margin-top: 4px; }
-        .reservation-modal-brand .brand-badge { font-size: 0.75rem; color: #0369a1; font-weight: 700; margin-top: 6px; }
+        .reservation-modal-brand .brand-badge { font-size: 0.75rem; color: #0f7d8a; font-weight: 700; margin-top: 6px; }
         .ocean-modal-body { padding: 25px 35px; overflow-y: auto; }
         .ocean-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 30px; }
         .ocean-section { margin-bottom: 20px; background: #f8fafc; padding: 20px; border-radius: 16px; border: 1px solid #f1f5f9; }
@@ -409,14 +422,14 @@ export default function ReservationModal({
         
         /* Folio Summary Updated */
         .ocean-price-card { 
-          background: #f0f9ff; color: #0369a1; padding: 25px; border-radius: 20px; 
-          border: 1px solid #bae6fd; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+          background: #f0fdff; color: #0f7d8a; padding: 25px; border-radius: 20px; 
+          border: 1px solid #a5f3fc; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
         }
-        .price-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #bae6fd; padding-bottom: 10px; }
-        .nights-pill { background: #b45309; color: #fff; padding: 2px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; }
+        .price-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #a5f3fc; padding-bottom: 10px; }
+        .nights-pill { background: #0f7d8a; color: #fff; padding: 2px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; }
         .p-item { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.85rem; font-weight: 500; }
-        .p-total { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; padding-top: 15px; border-top: 2px dashed #bae6fd; }
-        .total-val { font-size: 1.3rem; color: #92400e; font-weight: 800; }
+        .p-total { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; padding-top: 15px; border-top: 2px dashed #a5f3fc; }
+        .total-val { font-size: 1.3rem; color: #0b5f6a; font-weight: 800; }
         .rate-breakdown-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; margin-top: 12px; }
         .rate-breakdown-table th { text-align: left; padding: 6px 8px; color: #64748b; font-weight: 700; text-transform: uppercase; border-bottom: 1px solid #e2e8f0; }
         .rate-breakdown-table td { padding: 6px 8px; border-bottom: 1px solid #f1f5f9; color: #334155; }
@@ -424,8 +437,8 @@ export default function ReservationModal({
         .rate-breakdown-wrap { max-height: 180px; overflow-y: auto; margin-top: 8px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; }
         
         .ocean-modal-footer { padding: 20px 35px; background: #f8fafc; display: flex; justify-content: flex-end; gap: 12px; border-top: 1px solid #e2e8f0; }
-        .ocean-btn-primary { background: #b45309; color: #fff; border: none; padding: 12px 25px; border-radius: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.2s ease; }
-        .ocean-btn-primary:hover { background: #92400e; transform: translateY(-1px); box-shadow: 0 4px 8px rgba(120, 53, 15, 0.3); }
+        .ocean-btn-primary { background: #0f7d8a; color: #fff; border: none; padding: 12px 25px; border-radius: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.2s ease; }
+        .ocean-btn-primary:hover { background: #0b5f6a; transform: translateY(-1px); box-shadow: 0 4px 8px rgba(11, 95, 106, 0.3); }
         .ocean-btn-secondary { background: #fff; border: 1.5px solid #e2e8f0; padding: 12px 25px; border-radius: 12px; color: #64748b; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
         .ocean-btn-secondary:hover { background: #f8fafc; border-color: #cbd5e1; }
         
@@ -451,7 +464,7 @@ export default function ReservationModal({
           overflow: hidden;
         }
         .error-message-card.error { border-left-color: #ef4444; }
-        .error-message-card.warning { border-left-color: #f59e0b; }
+        .error-message-card.warning { border-left-color: #2aa5b8; }
         .error-message-header {
           padding: 16px 20px;
           display: flex;
@@ -459,7 +472,7 @@ export default function ReservationModal({
           justify-content: space-between;
           background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
         }
-        .error-message-header.warning { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); }
+        .error-message-header.warning { background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%); }
         .error-message-title {
           display: flex;
           align-items: center;
@@ -468,7 +481,7 @@ export default function ReservationModal({
           font-size: 0.95rem;
           color: #991b1b;
         }
-        .error-message-header.warning .error-message-title { color: #92400e; }
+        .error-message-header.warning .error-message-title { color: #0b5f6a; }
         .error-message-close {
           background: none;
           border: none;
@@ -544,10 +557,10 @@ export default function ReservationModal({
         <div className="ocean-modal-card">
           <div className="ocean-modal-header">
             <div className="reservation-modal-brand">
-              <img src="/logo.png" alt="Ocean Blue Lagoon" className="reservation-logo" />
+              <img src="/logo.png" alt="South Ari Lodge" className="reservation-logo" />
               <div className="brand-text">
-                <h1 className="brand-name">Ocean Blue Lagoon</h1>
-                <span className="brand-sub">Maldives</span>
+                <h1 className="brand-name">South Ari Lodge</h1>
+                <span className="brand-sub">Maldive</span>
                 <span className="brand-badge">Reservation</span>
               </div>
             </div>
@@ -559,7 +572,7 @@ export default function ReservationModal({
               
               <div className="ocean-col-inputs">
                 <div className="ocean-section">
-                  <h4 className="section-label"><FaUser size={13} color="#b45309"/> Guest Information</h4>
+                  <h4 className="section-label"><FaUser size={13} color="#0f7d8a"/> Guest Information</h4>
                   <div style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:'15px'}}>
                     <div className="field"><label>First Name <span style={{color: '#ef4444'}}>*</span></label><input type="text" value={firstName} onChange={e => setFirstName(e.target.value)} required /></div>
                     <div className="field"><label>Last Name <span style={{color: '#ef4444'}}>*</span></label><input type="text" value={lastName} onChange={e => setLastName(e.target.value)} required /></div>
@@ -571,7 +584,7 @@ export default function ReservationModal({
                 </div>
 
                 <div className="ocean-section">
-                  <h4 className="section-label"><FaCalendarAlt size={13} color="#b45309"/> Stay & Room</h4>
+                  <h4 className="section-label"><FaCalendarAlt size={13} color="#0f7d8a"/> Stay & Room</h4>
                   <div style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:'15px'}}>
                     <div className="field"><label>Check-In</label><input type="date" value={checkIn} onChange={e => setCheckIn(e.target.value)} /></div>
                     <div className="field"><label>Check-Out</label><input type="date" value={checkOut} onChange={e => setCheckOut(e.target.value)} /></div>
@@ -611,14 +624,14 @@ export default function ReservationModal({
 
                 {pricing.ok && pricing.rateSnapshots?.length > 0 && (
                   <div className="ocean-section">
-                    <h4 className="section-label"><FaConciergeBell size={13} color="#b45309"/> Rate & package snapshot</h4>
+                    <h4 className="section-label"><FaConciergeBell size={13} color="#0f7d8a"/> Rate & package snapshot</h4>
                     <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                       {pricing.rateSnapshots.map((snap, i) => (
                         <div key={i} style={{ padding: "12px 14px", background: "#fff", border: "1px solid #e2e8f0", borderRadius: "12px", boxShadow: "0 2px 5px rgba(0,0,0,0.03)" }}>
                           <div style={{ fontWeight: 700, color: "#1e293b", fontSize: "0.9rem" }}>{snap.roomType}</div>
                           <div style={{ fontSize: "12px", color: "#64748b", marginTop: "4px" }}>{snap.from} → {snap.to}</div>
                           <div style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "8px", flexWrap: "wrap" }}>
-                            <span style={{ fontSize: "14px", fontWeight: 800, color: "#0369a1" }}>{money(snap.base)}/night</span>
+                            <span style={{ fontSize: "14px", fontWeight: 800, color: "#0f7d8a" }}>{money(snap.base)}/night</span>
                             <span style={{ fontSize: "12px", color: "#64748b" }}>Add-ons: BB {money(snap.bb)} • HB {money(snap.hb)} • FB {money(snap.fb)}</span>
                           </div>
                         </div>
@@ -649,12 +662,12 @@ export default function ReservationModal({
                         </div>
                       </div>
                   ) : (
-                    <div style={{textAlign:'center', padding:'20px', color:'#0369a1'}}><FaInfoCircle size={24}/><p style={{fontSize:'0.8rem', marginTop: '10px'}}>Complete details to calculate folio.</p></div>
+                    <div style={{textAlign:'center', padding:'20px', color:'#0f7d8a'}}><FaInfoCircle size={24}/><p style={{fontSize:'0.8rem', marginTop: '10px'}}>Complete details to calculate folio.</p></div>
                   )}
                 </div>
 
                 <div className="ocean-section" style={{marginTop:'20px'}}>
-                  <h4 className="section-label"><FaCreditCard size={13} color="#b45309"/> Settlement</h4>
+                  <h4 className="section-label"><FaCreditCard size={13} color="#0f7d8a"/> Settlement</h4>
                   <div className="field"><label>Channel <span style={{color: '#ef4444'}}>*</span></label><select value={channel} onChange={e => setChannel(e.target.value)} required>{BOOKING_CHANNELS.map(c => <option key={c} value={c}>{c}</option>)}</select></div>
                   <div className="field"><label>Payment method <span style={{color: '#ef4444'}}>*</span></label><select value={paymentMethod} onChange={e => setPaymentMethod(e.target.value)} required>{PAYMENT_METHODS.map(m => <option key={m} value={m}>{m}</option>)}</select></div>
                   <div className="field"><label>Status</label><select value={status} onChange={e => setStatus(e.target.value)} style={{background:'#f0fdf4', color:'#166534', fontWeight: 800}}>{STATUS_LIST.map(s => <option key={s} value={s}>{s}</option>)}</select></div>
@@ -679,7 +692,7 @@ export default function ReservationModal({
                               <td>{row.label}</td>
                               <td className="text-right">{money(row.base)}</td>
                               <td className="text-right">{money(row.mealAddon)}</td>
-                              <td className="text-right" style={{ fontWeight: 700, color: "#0369a1" }}>{money(row.rate)}</td>
+                              <td className="text-right" style={{ fontWeight: 700, color: "#0f7d8a" }}>{money(row.rate)}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -703,3 +716,5 @@ export default function ReservationModal({
     </>
   );
 }
+
+
